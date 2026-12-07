@@ -230,14 +230,15 @@ button {
 /* 统一的磨砂玻璃基础样式 */
 .glass-effect {
   background-color: var(--bg-dock);
+  border: var(--border-glass);
+  box-shadow: var(--glass-edge-glow);
   backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
 }
 
 header,
 .dock,
-.dock-tooltip,
-.dock button {
+.dock-tooltip {
   background-color: var(--bg-dock);
   backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
@@ -263,7 +264,7 @@ header {
   padding: 10px 0;
   z-index: 20;
   text-align: center;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--glass-edge-glow), var(--shadow-md);
   border: var(--border-glass);
 }
 
@@ -278,7 +279,7 @@ main {
   gap: 60px;
   background-color: var(--bg-main);
   border-radius: var(--radius-max);
-  box-shadow: var(--shadow-xxl);
+  box-shadow: var(--glass-edge-glow), var(--shadow-xxl);
   border: var(--border-glass);
 }
 
@@ -308,7 +309,7 @@ main {
   padding: 10px;
   border-radius: var(--radius-xl);
   border: var(--border-glass);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--glass-edge-glow-elevated), var(--shadow-md);
   z-index: 10;
 }
 
@@ -329,14 +330,15 @@ main {
    按钮系统
    ========================================= */
 
-/* Dock 按钮 */
+/* Dock 按钮（压在 dock 玻璃上，不再重复加滤镜） */
 .dock button {
   width: 50px;
   height: 50px;
   padding: 0;
+  background-color: var(--bg-dock);
   border-radius: 50%;
   border: var(--border-glass);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--glass-edge-glow), var(--shadow-sm);
   cursor: pointer;
   /* hover/active 用 transition 控制；入场动画已移到 .dock-item 上，避免与 animation-delay 异元素导致 stagger 失效 */
   transition:
@@ -349,7 +351,7 @@ main {
   .dock button:hover {
     transform: scale(1.08);
     background-color: var(--bg-active);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--glass-edge-glow), var(--shadow-md);
   }
 }
 
@@ -388,7 +390,7 @@ main {
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--glass-edge-glow-elevated), var(--shadow-sm);
   transform: translateY(-50%);
   transition:
     opacity var(--time-normal) ease,
@@ -411,7 +413,8 @@ main {
   text-align: center;
   text-decoration: none;
   background-color: var(--bg-button);
-  box-shadow: var(--shadow-sm);
+  border: var(--border-glass);
+  box-shadow: var(--glass-edge-glow), var(--shadow-sm);
   cursor: pointer;
   user-select: none;
   transition:
@@ -424,7 +427,7 @@ main {
   .pill-button:hover {
     transform: scale(1.08);
     background-color: var(--bg-hover);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--glass-edge-glow), var(--shadow-md);
   }
 }
 
@@ -445,7 +448,8 @@ main {
   color: var(--text-primary);
   text-decoration: none;
   background-color: var(--bg-button);
-  box-shadow: var(--shadow-md);
+  border: var(--border-glass);
+  box-shadow: var(--glass-edge-glow), var(--shadow-md);
   cursor: pointer;
   pointer-events: auto;
   transition:
@@ -458,7 +462,7 @@ main {
   .big-button:hover {
     transform: scale(1.05);
     background-color: var(--bg-hover);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--glass-edge-glow), var(--shadow-lg);
   }
 }
 
@@ -740,7 +744,7 @@ main {
   padding: 40px;
   border-radius: var(--radius-xl);
   background: var(--bg-card);
-  box-shadow: var(--shadow-xxl);
+  box-shadow: var(--glass-edge-glow), var(--shadow-xxl);
   border: var(--border-glass);
   pointer-events: auto;
 }
@@ -890,7 +894,7 @@ body.tool-page main {
   backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   border: var(--border-glass);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--glass-edge-glow), var(--shadow-sm);
   transition: transform var(--time-normal) ease, background-color var(--time-normal) ease;
   transform: scale(1);
 }
@@ -919,7 +923,7 @@ body.tool-page main {
   backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   border: var(--border-glass);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--glass-edge-glow-elevated), var(--shadow-sm);
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-primary);
