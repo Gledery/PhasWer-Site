@@ -9,8 +9,8 @@
     padding: 200px 100px;
     border-radius: var(--radius-xl);
     background: var(--bg-card);
-    backdrop-filter: saturate(150%) blur(8px);
-    -webkit-backdrop-filter: saturate(150%) blur(8px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border: var(--border-glass);
     box-shadow: var(--shadow-xxl);
     text-align: center;

@@ -3,17 +3,25 @@
    ========================================= */
 :root {
   /* 颜色系统 */
-  --bg-dock: rgba(255, 255, 255, 0.4);
-  --bg-card: rgba(255, 255, 255, 0.35);
-  --bg-button: rgba(255, 255, 255, 0.4);
-  --bg-gallery: rgba(255, 255, 255, 0.4);
+  --bg-dock: rgba(244, 246, 254, 0.4);
+  --bg-card: rgba(244, 246, 254, 0.35);
+  --bg-button: rgba(244, 246, 254, 0.4);
+  --bg-gallery: rgba(244, 246, 254, 0.4);
   --bg-hover: rgba(0, 0, 0, 0.05);
   --bg-active: rgba(0, 0, 0, 0.1);
-  --bg-main: rgba(255, 255, 255, 0.25);
+  --bg-main: rgba(244, 246, 254, 0.25);
 
-  /* 边框 */
-  --border-glass: 2px solid rgba(255, 255, 255, 0.3);
-  --border-light: 2px solid rgba(255, 255, 255, 0.5);
+  /* 边框：真玻璃面用 --border-glass，嵌套次级面用 --border-light */
+  --border-glass: 1px solid rgba(255, 255, 255, 0.45);
+  --border-light: 1px solid rgb(131, 131, 145, 0.26);
+
+  /* 玻璃滤镜链 */
+  --blur-amount: 8px;
+  --saturation-amount: 180%;
+
+  /* 边缘泛光：玻璃面挂 --glass-edge-glow，浮层挂 --glass-edge-glow-elevated */
+  --glass-edge-glow: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.34), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.14), inset 0 0 10px rgba(255, 255, 255, 0.6);
+  --glass-edge-glow-elevated: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.34), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.14), inset 0 0 14px rgba(255, 255, 255, 0.62);
 
   /* 阴影 - 双层物理模型（接触影 + 环境影） */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
@@ -222,8 +230,8 @@ button {
 /* 统一的磨砂玻璃基础样式 */
 .glass-effect {
   background-color: var(--bg-dock);
-  backdrop-filter: saturate(150%) blur(8px);
-  -webkit-backdrop-filter: saturate(150%) blur(8px);
+  backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
 }
 
 header,
@@ -231,8 +239,8 @@ header,
 .dock-tooltip,
 .dock button {
   background-color: var(--bg-dock);
-  backdrop-filter: saturate(150%) blur(8px);
-  -webkit-backdrop-filter: saturate(150%) blur(8px);
+  backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
 
   transition: transform var(--time-normal) ease;
 }
@@ -879,8 +887,8 @@ body.tool-page main {
   padding: 16px 22px;
   border-radius: 9999px;
   background: var(--bg-dock);
-  backdrop-filter: saturate(150%) blur(8px);
-  -webkit-backdrop-filter: saturate(150%) blur(8px);
+  backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   border: var(--border-glass);
   box-shadow: var(--shadow-sm);
   transition: transform var(--time-normal) ease, background-color var(--time-normal) ease;
@@ -908,8 +916,8 @@ body.tool-page main {
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   background: var(--bg-button);
-  backdrop-filter: saturate(150%) blur(8px);
-  -webkit-backdrop-filter: saturate(150%) blur(8px);
+  backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
   border: var(--border-glass);
   box-shadow: var(--shadow-sm);
   font-size: 14px;

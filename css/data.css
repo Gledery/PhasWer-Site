@@ -64,8 +64,8 @@
     padding: 10px 14px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: saturate(150%) blur(8px);
-    -webkit-backdrop-filter: saturate(150%) blur(8px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border: 2px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
     font-family: system-ui, -apple-system, sans-serif;
@@ -138,8 +138,8 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='%23999' d='M6 8L2 4h8z'/></svg>");
     background-repeat: no-repeat;
     background-position: right 12px center;
-    backdrop-filter: saturate(150%) blur(8px);
-    -webkit-backdrop-filter: saturate(150%) blur(8px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     font-size: 13px;
     font-family: inherit;
     font-variant-numeric: tabular-nums;
@@ -193,8 +193,8 @@
     font-weight: 600;
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0);
-    backdrop-filter: saturate(150%) blur(8px);
-    -webkit-backdrop-filter: saturate(150%) blur(8px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border-bottom: 2px solid rgba(0, 0, 0, 0.08);
     position: sticky;
     top: 0;
@@ -280,8 +280,8 @@
     border-radius: var(--radius-pill);
     border: var(--border-glass);
     background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: saturate(150%) blur(8px);
-    -webkit-backdrop-filter: saturate(150%) blur(8px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     font-size: 14px;
     font-family: inherit;
     outline: none;
