@@ -11,6 +11,9 @@
   --bg-active: rgba(0, 0, 0, 0.1);
   --bg-main: rgba(244, 246, 254, 0.25);
 
+  /* 较实的白色嵌套面：开关珠子等浮起小件 */
+  --surface-menu: rgba(255, 255, 255, 0.68);
+
   /* 边框：真玻璃面用 --border-glass，嵌套次级面用 --border-light */
   --border-glass: 1px solid rgba(255, 255, 255, 0.45);
   --border-light: 1px solid rgb(131, 131, 145, 0.26);
@@ -491,7 +494,7 @@ main {
   border-radius: var(--radius-pill);
   background: var(--bg-button);
   outline: none;
-  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-inset), var(--glass-edge-glow);
   cursor: pointer;
   margin: 0;
 }
@@ -504,20 +507,18 @@ main {
   border-radius: 50%;
   background: var(--accent, #a2ceff);
   cursor: pointer;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.5);
   transition: transform var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 @media (hover: hover) {
   .pw-slider::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    transform: scale(1.08);
   }
 }
 
 .pw-slider::-webkit-slider-thumb:active {
-  transform: scale(0.82);
+  transform: scale(0.85);
 }
 
 .pw-slider::-moz-range-thumb {
@@ -526,12 +527,11 @@ main {
   border-radius: 50%;
   background: var(--accent, #a2ceff);
   cursor: pointer;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.5);
 }
 
 .pw-slider:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgba(162, 206, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0 0 4px rgba(162, 206, 255, 0.35);
 }
 
 .pw-slider:disabled {
@@ -544,7 +544,7 @@ main {
   width: 76px;
   padding: 8px 10px;
   border-radius: var(--radius-pill);
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  border: var(--border-light);
   background: rgba(255, 255, 255, 0.55);
   font-size: 14px;
   font-family: inherit;
@@ -615,9 +615,10 @@ main {
   position: absolute;
   inset: 0;
   background: var(--bg-active);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-pill);
   transition: background var(--time-normal) ease, transform var(--time-fast) ease, box-shadow var(--time-fast) ease;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-inset), var(--glass-edge-glow);
 }
 
 .pw-switch-track::before {
@@ -625,11 +626,12 @@ main {
   position: absolute;
   width: 20px;
   height: 20px;
-  left: 4px;
-  top: 4px;
-  background: #fff;
+  left: 3px;
+  top: 3px;
+  background: var(--surface-menu);
+  border: 1px solid var(--border-glass);
   border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--glass-edge-glow), 0 1px 4px rgba(0, 0, 0, 0.2);
   transition: transform var(--time-normal) cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
@@ -645,18 +647,18 @@ main {
 @media (hover: hover) {
   .pw-switch:hover .pw-switch-track {
     transform: scale(1.05);
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.14);
+    box-shadow: var(--shadow-inset), var(--glass-edge-glow), 0 2px 8px rgba(0, 0, 0, 0.14);
   }
 }
 
 /* 按下(:active)：回缩 + 内凹加深，优先级高于悬停 */
 .pw-switch:active .pw-switch-track {
   transform: scale(0.9);
-  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-inset), var(--glass-edge-glow), 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .pw-switch input:focus-visible + .pw-switch-track {
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15), 0 0 0 3px rgba(162, 206, 255, 0.4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #a2ceff) 40%, transparent), var(--shadow-inset), var(--glass-edge-glow);
 }
 
 /* 分段选择（替代原生 select） */
@@ -684,7 +686,7 @@ main {
   background: transparent;
   cursor: pointer;
   white-space: nowrap;
-  border: none;
+  border: 1px solid transparent;
   font-family: inherit;
   transition: color var(--time-fast) ease, background var(--time-fast) ease, box-shadow var(--time-fast) ease, transform var(--time-fast) ease;
 }
@@ -702,7 +704,8 @@ main {
 .pw-seg-btn.active {
   color: #1a3a5c;
   background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border-color: transparent;
+  box-shadow: var(--glass-edge-glow), 0 2px 8px rgba(0, 0, 0, 0.12);
   font-weight: 600;
 }
 
