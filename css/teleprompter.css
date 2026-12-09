@@ -5,11 +5,11 @@
 }
 
 .editor-section {
-    background: rgba(255,255,255,0.4);
+    background: var(--bg-button);
     border-radius: 45px;
     padding: 20px;
-    border: 2px solid rgba(255,255,255,0.25);
-    box-shadow: var(--shadow-lg);
+    border: var(--border-glass);
+    box-shadow: var(--glass-edge-glow), var(--shadow-lg);
 }
 
 .editor-section textarea {
@@ -38,11 +38,11 @@
 }
 
 .control-group {
-    background: rgba(255,255,255,0.4);
+    background: var(--bg-button);
     padding: 16px 20px;
     border-radius: 30px;
-    border: 2px solid rgba(255,255,255,0.25);
-    box-shadow: var(--shadow-lg);
+    border: var(--border-glass);
+    box-shadow: var(--glass-edge-glow), var(--shadow-lg);
 }
 
 .control-group label {

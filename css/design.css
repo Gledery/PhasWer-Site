@@ -48,9 +48,10 @@
 .subsection {
     margin-bottom: 32px;
     padding: 24px;
-    background: rgba(255,255,255,0.3);
+    background: var(--bg-card);
     border-radius: var(--radius-lg);
     border: var(--border-glass);
+    box-shadow: var(--glass-edge-glow);
 }
 
 /* 卡片内最后一个 subsection 不需要底部间距 */
@@ -451,7 +452,7 @@
     background: rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: var(--border-glass);
 }
 
 .bg-demo-label {
@@ -757,7 +758,7 @@
     -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border: var(--border-glass);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--glass-edge-glow-elevated), var(--shadow-md);
     z-index: 100;
     display: flex;
     flex-direction: column;
@@ -892,10 +893,10 @@
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.2);
     border: var(--border-glass);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--glass-edge-glow), var(--shadow-sm);
     z-index: 101;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -940,7 +941,7 @@
     .design-nav-toggle:hover {
         transform: scale(1.08);
         background-color: var(--bg-card);
-        box-shadow: var(--shadow-md);
+        box-shadow: var(--glass-edge-glow), var(--shadow-md);
     }
 }
 
@@ -987,8 +988,8 @@
     position: fixed;
     inset: 0;
     background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     z-index: 99;
     opacity: 0;
     pointer-events: none;
@@ -1083,7 +1084,7 @@
     --bg-dock: rgba(28, 28, 40, 0.7);
     --bg-card: rgba(28, 28, 40, 0.55);
     --bg-button: rgba(28, 28, 40, 0.6);
-    --border-glass: 2px solid rgba(255, 255, 255, 0.12);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.2);
     --divider-color: rgba(255, 255, 255, 0.1);
     --color-divider: rgba(255, 255, 255, 0.1);
     --accent-color: #7c8aef;
@@ -1101,7 +1102,7 @@
     --bg-primary: rgba(255, 255, 255, 0.7);
     --bg-secondary: rgba(255, 255, 255, calc(0.7 * 0.85));
     --blur-amount: 8px;
-    --saturation-amount: 150%;
+    --saturation-amount: 180%;
     --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --easing-enter: cubic-bezier(0.2, 0.8, 0.4, 1);
     --easing-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1186,14 +1187,14 @@
     max-width: 320px;
     padding: 14px 20px;
     border-radius: 9999px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: var(--border-glass);
     background: rgba(255, 255, 255, 0.5);
     font-size: 14px;
     font-family: inherit;
     color: var(--text-primary);
     outline: none;
     transition: background-color var(--time-normal) ease;
-    box-shadow: var(--shadow-inset);
+    box-shadow: var(--glass-edge-glow), var(--shadow-inset);
 }
 
 .demo-pw-password::placeholder {
@@ -1210,8 +1211,8 @@
     max-width: 320px;
     padding: 10px 20px;
     border-radius: 9999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.4);
+    border: var(--border-glass);
+    background: var(--bg-button);
     font-size: 15px;
     font-family: inherit;
     color: var(--text-primary);
@@ -1508,10 +1509,10 @@
     font-weight: 500;
     color: var(--text-primary);
     background-color: rgba(255, 255, 255, 0.7);
-    backdrop-filter: saturate(150%) blur(16px);
-    -webkit-backdrop-filter: saturate(150%) blur(16px);
+    backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border: var(--border-glass);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--glass-edge-glow-elevated), var(--shadow-lg);
 }
 
 .demo-toast::before {
@@ -1589,8 +1590,8 @@
     align-items: center;
     justify-content: center;
     background-color: rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--time-normal) ease, visibility var(--time-normal) ease;
@@ -1606,7 +1607,7 @@
     max-width: 360px;
     padding: 28px;
     border-radius: 32px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--glass-edge-glow-elevated), var(--shadow-lg);
     background-color: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
@@ -1647,7 +1648,7 @@
     min-width: 180px;
     padding: 6px;
     border-radius: 24px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--glass-edge-glow-elevated), var(--shadow-lg);
     background-color: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
@@ -1989,7 +1990,7 @@
     --accent-color: #5b6ee1;
     --surface-menu: rgba(255, 255, 255, 0.68);
     --border-popover: 1px solid rgba(255, 255, 255, 0.4);
-    --glass-elevated-filter: blur(20px) saturate(180%);
+    --glass-elevated-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     --text-primary: #333;
     --text-muted: #888898;
     --bg-hover: rgba(0, 0, 0, 0.05);
@@ -2012,7 +2013,7 @@
     background-color: var(--surface-menu);
     border: var(--border-popover);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--glass-edge-glow-elevated), var(--shadow-lg);
     opacity: 0;
     visibility: hidden;
     transform: scale(0.96) translateY(-8px);
@@ -2080,7 +2081,7 @@
     --accent-color: #5b6ee1;
     --surface-menu: rgba(255, 255, 255, 0.68);
     --border-popover: 1px solid rgba(255, 255, 255, 0.4);
-    --glass-elevated-filter: blur(20px) saturate(180%);
+    --glass-elevated-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     --text-primary: #333;
     --text-muted: #888898;
     --bg-active: rgba(0, 0, 0, 0.1);
@@ -2102,7 +2103,7 @@
     border: var(--border-popover);
     /* 胶囊轮廓 = 搜索框高度的一半（44px / 2） */
     border-radius: 22px;
-    box-shadow: var(--shadow-xxl);
+    box-shadow: var(--glass-edge-glow-elevated), var(--shadow-xxl);
     opacity: 0;
     transform: translateY(-6px) scale(0.98);
     transform-origin: top center;

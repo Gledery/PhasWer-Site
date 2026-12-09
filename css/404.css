@@ -12,7 +12,7 @@
     backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border: var(--border-glass);
-    box-shadow: var(--shadow-xxl);
+    box-shadow: var(--glass-edge-glow), var(--shadow-xxl);
     text-align: center;
 }
 

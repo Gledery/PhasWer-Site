@@ -11,7 +11,7 @@ main {
     padding: 30px;
     border-radius: var(--radius-xl);
     border: var(--border-glass);
-    box-shadow: var(--shadow-xxl);
+    box-shadow: var(--glass-edge-glow), var(--shadow-xxl);
     background: var(--bg-card);
 }
 
@@ -33,7 +33,7 @@ main {
     padding: 12px 18px;
     border-radius: var(--radius-lg);
     border: var(--border-glass);
-    box-shadow: var(--shadow-inset);
+    box-shadow: var(--glass-edge-glow), var(--shadow-inset);
     background: var(--bg-gallery);
 }
 
@@ -108,17 +108,18 @@ main {
     border-radius: var(--radius-md);
     border: var(--border-glass);
     background: var(--bg-card);
+    box-shadow: var(--glass-edge-glow);
     overflow: hidden;
     border-left: 5px solid #ccc;
     transition: box-shadow var(--time-fast) ease;
 }
 
 .version-card:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--glass-edge-glow), var(--shadow-md);
 }
 
 .version-card.highlight {
-    box-shadow: 0 0 0 3px rgba(52,152,219,0.3);
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.3), var(--glass-edge-glow);
 }
 
 .version-card[data-level="major"] {
