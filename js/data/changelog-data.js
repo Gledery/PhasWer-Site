@@ -1,6 +1,19 @@
 // 更新日志版本数据（由 changelog.html 抽离，供 changelog.html 渲染使用）
 var versions = [
     {
+        version: '3.16.0', date: '2026-12-9',
+        changes: [
+            '与 Frostart 整体统一了新的玻璃视觉体系！',
+            '滤镜链统一改为了令牌引用 --blur-amount + --saturation-amount',
+            '为玻璃填充统一掺入了冷调，边框从 2px 收到了 1px',
+            '新增 --glass-edge-glow / --glass-edge-glow-elevated 边缘泛光令牌，运用在header、main、卡片、dock、按钮、Kaomoji等元素上',
+            '为开关、滑块、分段选择三个自绘控件套用了 frostart 配方',
+            'dock 按钮去掉了压在 dock 玻璃上重复的背景模糊滤镜',
+            '为 pill 和 big 按钮补上了缺失的玻璃边框',
+            '数字输入框的 2px 白边收敛为嵌套面边框令牌',
+        ]
+    },
+    {
         version: '3.15.1', date: '2026-7-25',
         changes: [
             '图片工具全屏预览重写为了 transform scale 弹出动画并且将背景降到了 0.4 透明度的毛玻璃，由遮罩层兜底可读性',
