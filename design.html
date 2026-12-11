@@ -123,7 +123,7 @@
                 &nbsp;&nbsp;<span class="prop">--radius-md</span><span class="punc">:</span>&nbsp;&nbsp;<span class="val">30px</span><span class="punc">;</span>&nbsp;&nbsp;<span class="comment">/* 中元素 */</span><br>
                 &nbsp;&nbsp;<span class="prop">--radius-lg</span><span class="punc">:</span>&nbsp;&nbsp;<span class="val">40px</span><span class="punc">;</span>&nbsp;&nbsp;<span class="comment">/* 大元素 */</span><br>
                 &nbsp;&nbsp;<span class="prop">--radius-xl</span><span class="punc">:</span>&nbsp;&nbsp;<span class="val">60px</span><span class="punc">;</span>&nbsp;&nbsp;<span class="comment">/* 超大元素 */</span><br>
-                &nbsp;&nbsp;<span class="prop">--radius-max</span><span class="punc">:</span> <span class="val">80px</span><span class="punc">;</span>&nbsp;&nbsp;<span class="comment">/* 最大元素 */</span><br>
+                &nbsp;&nbsp;<span class="prop">--radius-max</span><span class="punc">:</span> <span class="val">75px</span><span class="punc">;</span>&nbsp;&nbsp;<span class="comment">/* 最大元素 */</span><br>
                 &nbsp;&nbsp;<span class="prop">--radius-pill</span><span class="punc">:</span> <span class="val">9999px</span><span class="punc">;</span> <span class="comment">/* 胶囊形状 */</span><br>
                 <span class="punc">}</span>
             </div>
@@ -251,17 +251,17 @@
                 <div class="fade-box custom" onclick="this.classList.toggle('hidden')">custom</div>
             </div>
             <div class="code-block">
-                <span class="comment">/* 入场动画 */</span><br>
+                <span class="comment">/* 入场动画：默认可见，进场起点交给 @starting-style，全程无需 JS */</span><br>
                 <span class="sel">.card</span> <span class="punc">{</span><br>
-                &nbsp;&nbsp;<span class="prop">transform</span><span class="punc">:</span> <span class="val">translateY(40px)</span><span class="punc">;</span><br>
-                &nbsp;&nbsp;<span class="prop">opacity</span><span class="punc">:</span> <span class="val">0</span><span class="punc">;</span><br>
                 &nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span><br>
                 &nbsp;&nbsp;&nbsp;&nbsp;<span class="val">transform 0.8s cubic-bezier(0.2, 0.8, 0.4, 1)</span><span class="punc">,</span><br>
                 &nbsp;&nbsp;&nbsp;&nbsp;<span class="val">opacity 0.8s ease</span><span class="punc">;</span><br>
                 <span class="punc">}</span><br><br>
-                <span class="sel">.animate-in</span> <span class="punc">{</span><br>
-                &nbsp;&nbsp;<span class="prop">transform</span><span class="punc">:</span> <span class="val">translateY(0) !important</span><span class="punc">;</span><br>
-                &nbsp;&nbsp;<span class="prop">opacity</span><span class="punc">:</span> <span class="val">1 !important</span><span class="punc">;</span><br>
+                <span class="sel">@starting-style</span> <span class="punc">{</span><br>
+                &nbsp;&nbsp;<span class="sel">.card</span> <span class="punc">{</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">transform</span><span class="punc">:</span> <span class="val">translateY(40px)</span><span class="punc">;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">opacity</span><span class="punc">:</span> <span class="val">0</span><span class="punc">;</span><br>
+                &nbsp;&nbsp;<span class="punc">}</span><br>
                 <span class="punc">}</span>
             </div>
         </div>
