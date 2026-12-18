@@ -399,50 +399,55 @@
     background-color: var(--bg-active);
 }
 
-/* 玻璃态演示滑块 */
-.glass-slider-wrap {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 20px;
-    border-radius: var(--radius-pill);
-    background: var(--bg-button);
+/* 玻璃态演示：Grid 双列，预览略大于玻璃标本即可，控制列较宽，整体居中 */
+.glass-demo-panel {
+    display: grid;
+    grid-template-columns: minmax(260px, 330px) minmax(280px, 380px);
+    gap: 28px;
+    justify-content: center;
+    align-items: start;
+}
+.glass-demo-bg {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 30px;
+    position: relative; overflow: hidden;
+    background: #f0f0f0;
+    display: flex; align-items: center; justify-content: center;
+}
+.glass-demo-box {
+    width: 260px; height: 260px; padding: 32px;
+    border-radius: 30px;
+    text-align: center; position: relative; z-index: 2;
+    background: rgba(244, 246, 254, 0.35);
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: var(--glass-edge-glow), var(--shadow-lg);
+    font-size: 16px; color: #333; font-weight: 500;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+}
+.glass-controls {
+    align-self: center;
+    display: flex; flex-direction: column;
+    gap: 18px;
     font-size: 15px; color: #555;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
-.glass-slider-wrap:hover {
-    box-shadow: var(--shadow-md);
+
+@media (max-width: 768px) {
+    .glass-demo-panel { grid-template-columns: 1fr; }
+    .glass-demo-bg { width: 100%; max-width: 330px; margin: 0 auto; }
 }
-.glass-slider-wrap strong {
-    min-width: 48px; text-align: right; font-variant-numeric: tabular-nums;
+.glass-controls .pw-slider-row strong {
+    min-width: 52px; text-align: right; font-variant-numeric: tabular-nums;
 }
-.glass-slider-wrap input[type="range"] {
-    flex: 1; height: 8px;
-    -webkit-appearance: none; appearance: none;
-    background: linear-gradient(90deg, #c7d2fe, #bae6fd, #a7f3d0);
-    border-radius: 9999px; outline: none;
-    cursor: pointer;
+.glass-group-title {
+    font-size: 13px; font-weight: 600; color: #666;
+    margin-top: 8px;
 }
-.glass-slider-wrap input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none;
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    border: 2px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    cursor: pointer;
-    transition: transform var(--time-fast) ease;
-}
-@media (hover: hover) {
-    .glass-slider-wrap input[type="range"]::-webkit-slider-thumb:hover {
-        transform: scale(1.15);
-    }
-}
-.glass-slider-wrap input[type="range"]::-moz-range-thumb {
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    border: 2px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    cursor: pointer;
+.glass-group-title:first-child {
+    margin-top: 0;
 }
 
 .bg-demo-glass {
@@ -725,7 +730,6 @@
     }
 
     /* 毛玻璃滑块紧凑 */
-    .glass-slider-wrap { padding: 10px 14px; font-size: 14px; gap: 8px; }
     .glass-reset-btn { padding: 10px 28px; font-size: 14px; }
 
     /* 强调色色块紧凑 */

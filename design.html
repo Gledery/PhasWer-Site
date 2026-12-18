@@ -273,18 +273,15 @@
     <div class="card" id="sec-glass">
         <h2 class="section-title">毛玻璃效果</h2>
         <p class="section-intro">
-            毛玻璃（Glassmorphism）是整个站点最核心的视觉语言。这个玻璃效果是使用半透明背景 + 背景模糊 + 半透明边框做出来的<br>
-            不过不过在3.6.0版本修改网页背景后，最底层元素的blur效果被取消了以节省性能<br>
+            毛玻璃（Glassmorphism）在 PhasWer 和 Frostart 两个项目中都是最核心的视觉语言。一块标准的毛玻璃由冷调半透明背景、背景模糊、半透明边框和边缘泛光组成<br>
+            在 3.16.0 版本中，模糊和饱和度被收敛为了令牌变量，所有玻璃面共用一套滤镜链<br>
+            在 3.6.0 版本修改网页背景后，最底层元素的blur效果也被取消了以节省性能<br>
             你可以拖动滑块调节参数，观察左侧玻璃的变化
         </p>
 
         <div class="subsection">
-            <div style="display: flex; gap: 24px; align-items: stretch; flex-wrap: wrap; justify-content: center;">
-                <div id="glassDemoBg" style="
-                    width: 320px; min-height: 280px; border-radius: 30px; position: relative; overflow: hidden;
-                    background: #f0f0f0;
-                    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-                ">
+            <div class="glass-demo-panel">
+                <div id="glassDemoBg" class="glass-demo-bg">
                     <!-- 丰富的背景内容，让 blur 效果明显 -->
                     <div style="position: absolute; width: 100%; height: 100%; font-family: monospace;">
                         <div style="position: absolute; top: 10%; left: 8%; width: 70px; height: 70px; border-radius: 20px; background: #4f46e5;"></div>
@@ -303,48 +300,58 @@
                         <div style="position: absolute; top: 65%; left: 10%; width: 120px; height: 8px; border-radius: 4px; background: #fb923c;"></div>
                         <div style="position: absolute; top: 72%; left: 10%; width: 80px; height: 8px; border-radius: 4px; background: #818cf8;"></div>
                     </div>
-                    <div id="glassDemoBox" style="
-                        width: 260px; height: 260px; padding: 32px; border-radius: 30px; text-align: center; position: relative; z-index: 2;
-                        background: rgba(255, 255, 255, 0.35);
-                        backdrop-filter: saturate(150%) blur(8px);
-                        -webkit-backdrop-filter: saturate(150%) blur(8px);
-                        border: 2px solid rgba(255, 255, 255, 0.3);
-                        box-shadow: var(--shadow-lg);
-                        font-size: 16px; color: #333; font-weight: 500;
-                        transition: all 0.3s ease;
-                        display: flex; align-items: center; justify-content: center;
-                    ">磨砂玻璃</div>
+                    <div id="glassDemoBox" class="glass-demo-box">磨砂玻璃</div>
                 </div>
-                <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; justify-content: center;">
-                    <div class="glass-slider-wrap">
+                <div class="glass-controls">
+                    <div class="glass-group-title">玻璃</div>
+                    <div class="pw-slider-row">
                         <span>透明度</span>
-                        <input type="range" id="glassOpacity" min="0" max="100" value="35" oninput="updateGlassDemo()">
+                        <input type="range" class="pw-slider" id="glassOpacity" min="0" max="100" value="35" oninput="updateGlassDemo()">
                         <strong id="glassOpacityVal">0.35</strong>
                     </div>
-                    <div class="glass-slider-wrap">
+                    <div class="pw-slider-row">
                         <span>模糊</span>
-                        <input type="range" id="glassBlur" min="0" max="30" value="8" oninput="updateGlassDemo()">
+                        <input type="range" class="pw-slider" id="glassBlur" min="0" max="30" value="8" oninput="updateGlassDemo()">
                         <strong id="glassBlurVal">8px</strong>
                     </div>
-                    <div class="glass-slider-wrap">
+                    <div class="pw-slider-row">
                         <span>饱和度</span>
-                        <input type="range" id="glassSat" min="50" max="300" value="150" oninput="updateGlassDemo()">
-                        <strong id="glassSatVal">150%</strong>
+                        <input type="range" class="pw-slider" id="glassSat" min="50" max="300" value="180" oninput="updateGlassDemo()">
+                        <strong id="glassSatVal">180%</strong>
                     </div>
-                    <div class="glass-slider-wrap">
+                    <div class="pw-slider-row">
                         <span>边框</span>
-                        <input type="range" id="glassBorder" min="0" max="100" value="30" oninput="updateGlassDemo()">
-                        <strong id="glassBorderVal">0.3</strong>
+                        <input type="range" class="pw-slider" id="glassBorder" min="0" max="100" value="45" oninput="updateGlassDemo()">
+                        <strong id="glassBorderVal">0.45</strong>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
-                        <span style="font-size: 14px; color: #555; white-space: nowrap;">阴影</span>
-                        <div class="pw-segmented pw-segmented-wrap" id="glassShadowSelect" style="flex: 1;">
-                            <button type="button" class="pw-seg-btn" data-value="none" onclick="selectGlassShadow(this)">无</button>
-                            <button type="button" class="pw-seg-btn" data-value="var(--shadow-sm)" onclick="selectGlassShadow(this)">sm</button>
-                            <button type="button" class="pw-seg-btn" data-value="var(--shadow-md)" onclick="selectGlassShadow(this)">md</button>
-                            <button type="button" class="pw-seg-btn active" data-value="var(--shadow-lg)" onclick="selectGlassShadow(this)">lg</button>
-                            <button type="button" class="pw-seg-btn" data-value="var(--shadow-xxl)" onclick="selectGlassShadow(this)">xxl</button>
-                        </div>
+                    <div class="glass-group-title">泛光</div>
+                    <div class="pw-slider-row">
+                        <span>顶部亮边</span>
+                        <input type="range" class="pw-slider" id="glassEdgeTop" min="0" max="200" value="100" oninput="updateGlassDemo()">
+                        <strong id="glassEdgeTopVal">100%</strong>
+                    </div>
+                    <div class="pw-slider-row">
+                        <span>底部亮边</span>
+                        <input type="range" class="pw-slider" id="glassEdgeBottom" min="0" max="200" value="100" oninput="updateGlassDemo()">
+                        <strong id="glassEdgeBottomVal">100%</strong>
+                    </div>
+                    <div class="pw-slider-row">
+                        <span>白雾强度</span>
+                        <input type="range" class="pw-slider" id="glassFog" min="0" max="200" value="100" oninput="updateGlassDemo()">
+                        <strong id="glassFogVal">100%</strong>
+                    </div>
+                    <div class="pw-slider-row">
+                        <span>白雾半径</span>
+                        <input type="range" class="pw-slider" id="glassFogRadius" min="0" max="30" value="10" oninput="updateGlassDemo()">
+                        <strong id="glassFogRadiusVal">10px</strong>
+                    </div>
+                    <div class="glass-group-title">阴影</div>
+                    <div class="pw-segmented pw-segmented-wrap" id="glassShadowSelect">
+                        <button type="button" class="pw-seg-btn" data-value="none" onclick="selectGlassShadow(this)">无</button>
+                        <button type="button" class="pw-seg-btn" data-value="var(--shadow-sm)" onclick="selectGlassShadow(this)">sm</button>
+                        <button type="button" class="pw-seg-btn" data-value="var(--shadow-md)" onclick="selectGlassShadow(this)">md</button>
+                        <button type="button" class="pw-seg-btn active" data-value="var(--shadow-lg)" onclick="selectGlassShadow(this)">lg</button>
+                        <button type="button" class="pw-seg-btn" data-value="var(--shadow-xxl)" onclick="selectGlassShadow(this)">xxl</button>
                     </div>
                     <button onclick="resetGlassDemo()" class="glass-reset-btn">重置</button>
                 </div>
@@ -352,10 +359,10 @@
             <div class="code-block">
                 <span class="comment">/* 毛玻璃完整属性 */</span><br>
                 <span class="sel">.card</span> <span class="punc">{</span><br>
-                &nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.35)</span><span class="punc">;</span><br>
-                &nbsp;&nbsp;<span class="prop">backdrop-filter</span><span class="punc">:</span> <span class="val">saturate(150%) blur(8px)</span><span class="punc">;</span><br>
-                &nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">2px solid rgba(255, 255, 255, 0.3)</span><span class="punc">;</span><br>
-                &nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-lg)</span><span class="punc">;</span><br>
+                &nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">var(--bg-card)</span><span class="punc">;</span>&nbsp;&nbsp;<span class="comment">/* 冷调填充 rgba(244, 246, 254, 0.35) */</span><br>
+                &nbsp;&nbsp;<span class="prop">backdrop-filter</span><span class="punc">:</span> <span class="val">blur(var(--blur-amount)) saturate(var(--saturation-amount))</span><span class="punc">;</span><br>
+                &nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">1px solid var(--border-glass)</span><span class="punc">;</span><br>
+                &nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--glass-edge-glow), var(--shadow-lg)</span><span class="punc">;</span><br>
                 <span class="punc">}</span>
             </div>
         </div>
@@ -416,7 +423,7 @@
             <span class="punc">}</span><br><br>
             <span class="comment">/* 渐变方案 */</span><br>
             <span class="punc">:</span><span class="sel">root</span> <span class="punc">{</span><br>
-            &nbsp;&nbsp;<span class="prop">--bg-main</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.25)</span><span class="punc">;</span><br>
+            &nbsp;&nbsp;<span class="prop">--bg-main</span><span class="punc">:</span> <span class="val">rgba(244, 246, 254, 0.25)</span><span class="punc">;</span><br>
             <span class="punc">}</span>
         </div>
         </div>

@@ -104,6 +104,10 @@ window.updateGlassDemo = function () {
     var blur = document.getElementById('glassBlur').value;
     var sat = document.getElementById('glassSat').value;
     var border = document.getElementById('glassBorder').value / 100;
+    var edgeTop = document.getElementById('glassEdgeTop').value / 100;
+    var edgeBottom = document.getElementById('glassEdgeBottom').value / 100;
+    var fog = document.getElementById('glassFog').value / 100;
+    var fogRadius = document.getElementById('glassFogRadius').value;
     var activeBtn = document.querySelector('#glassShadowSelect .pw-seg-btn.active');
     var shadow = activeBtn ? activeBtn.getAttribute('data-value') : 'var(--shadow-lg)';
 
@@ -111,13 +115,24 @@ window.updateGlassDemo = function () {
     document.getElementById('glassBlurVal').textContent = blur + 'px';
     document.getElementById('glassSatVal').textContent = sat + '%';
     document.getElementById('glassBorderVal').textContent = border.toFixed(2);
+    document.getElementById('glassEdgeTopVal').textContent = Math.round(edgeTop * 100) + '%';
+    document.getElementById('glassEdgeBottomVal').textContent = Math.round(edgeBottom * 100) + '%';
+    document.getElementById('glassFogVal').textContent = Math.round(fog * 100) + '%';
+    document.getElementById('glassFogRadiusVal').textContent = fogRadius + 'px';
 
     var box = document.getElementById('glassDemoBox');
-    box.style.background = 'rgba(255, 255, 255, ' + opacity + ')';
-    box.style.backdropFilter = 'saturate(' + sat + '%) blur(' + blur + 'px)';
-    box.style.webkitBackdropFilter = 'saturate(' + sat + '%) blur(' + blur + 'px)';
-    box.style.border = '2px solid rgba(255, 255, 255, ' + border + ')';
-    box.style.boxShadow = shadow === 'none' ? 'none' : shadow;
+    box.style.background = 'rgba(244, 246, 254, ' + opacity + ')';
+    box.style.backdropFilter = 'blur(' + blur + 'px) saturate(' + sat + '%)';
+    box.style.webkitBackdropFilter = 'blur(' + blur + 'px) saturate(' + sat + '%)';
+    box.style.border = '1px solid rgba(255, 255, 255, ' + border + ')';
+
+    // 边缘泛光的三条内阴影分量独立调节，100% 即 --glass-edge-glow 的原值
+    var shadows = [];
+    if (edgeTop > 0) shadows.push('inset 1px 1px 1px -0.5px rgba(255, 255, 255, ' + Math.min(1, 0.34 * edgeTop).toFixed(2) + ')');
+    if (edgeBottom > 0) shadows.push('inset -1px -1px 1px -0.5px rgba(255, 255, 255, ' + Math.min(1, 0.14 * edgeBottom).toFixed(2) + ')');
+    if (fog > 0 && fogRadius > 0) shadows.push('inset 0 0 ' + fogRadius + 'px rgba(255, 255, 255, ' + Math.min(1, 0.6 * fog).toFixed(2) + ')');
+    if (shadow !== 'none') shadows.push(shadow);
+    box.style.boxShadow = shadows.join(', ') || 'none';
 };
 
 // 玻璃态阴影选择
@@ -131,8 +146,12 @@ window.selectGlassShadow = function (btn) {
 window.resetGlassDemo = function () {
     document.getElementById('glassOpacity').value = 35;
     document.getElementById('glassBlur').value = 8;
-    document.getElementById('glassSat').value = 150;
-    document.getElementById('glassBorder').value = 30;
+    document.getElementById('glassSat').value = 180;
+    document.getElementById('glassBorder').value = 45;
+    document.getElementById('glassEdgeTop').value = 100;
+    document.getElementById('glassEdgeBottom').value = 100;
+    document.getElementById('glassFog').value = 100;
+    document.getElementById('glassFogRadius').value = 10;
     document.querySelectorAll('#glassShadowSelect .pw-seg-btn').forEach(function (b) { b.classList.remove('active'); });
     document.querySelector('#glassShadowSelect .pw-seg-btn[data-value="var(--shadow-lg)"]').classList.add('active');
     window.updateGlassDemo();
