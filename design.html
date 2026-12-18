@@ -283,36 +283,36 @@
             <div class="glass-demo-panel">
                 <div id="glassDemoBg" class="glass-demo-bg">
                     <!-- 丰富的背景内容，让 blur 效果明显 -->
-                    <div style="position: absolute; width: 100%; height: 100%; font-family: monospace;">
+                    <div style="position: absolute; width: 100%; height: 100%; font-family: monospace; z-index: 1;">
                         <div style="position: absolute; top: 10%; left: 8%; width: 70px; height: 70px; border-radius: 20px; background: #4f46e5;"></div>
                         <div style="position: absolute; top: 15%; left: 35%; width: 55px; height: 55px; border-radius: 50%; background: #06b6d4;"></div>
                         <div style="position: absolute; top: 8%; right: 10%; width: 80px; height: 40px; border-radius: 12px; background: #f43f5e;"></div>
-                        <div style="position: absolute; top: 35%; left: 12%; font-size: 20px; font-weight: 700; color: #333;">PhasWer</div>
+                        <div style="position: absolute; top: 35%; left: 12%;" class="glass-bg-text-main">PhasWer</div>
                         <div style="position: absolute; top: 50%; left: 40%; width: 90px; height: 60px; border-radius: 15px; background: #22c55e;"></div>
                         <div style="position: absolute; bottom: 20%; left: 8%; width: 50px; height: 80px; border-radius: 20px; background: #eab308;"></div>
                         <div style="position: absolute; bottom: 15%; right: 10%; width: 60px; height: 60px; border-radius: 50%; background: #a855f7;"></div>
-                        <div style="position: absolute; top: 42%; right: 8%; font-size: 14px; color: #666; line-height: 1.6;">
+                        <div style="position: absolute; top: 42%; right: 8%;" class="glass-bg-text-sub">
                             设计语言<br>Design System
                         </div>
-                        <div style="position: absolute; bottom: 8%; left: 35%; font-size: 11px; color: #999;">
+                        <div style="position: absolute; bottom: 8%; left: 35%;" class="glass-bg-text-abc">
                             ABCDEFGHIJKLMNOPQRSTUVWXYZ
                         </div>
                         <div style="position: absolute; top: 65%; left: 10%; width: 120px; height: 8px; border-radius: 4px; background: #fb923c;"></div>
                         <div style="position: absolute; top: 72%; left: 10%; width: 80px; height: 8px; border-radius: 4px; background: #818cf8;"></div>
                     </div>
-                    <div id="glassDemoBox" class="glass-demo-box">磨砂玻璃</div>
+                    <div id="glassDemoBox" class="glass-demo-box"></div>
                 </div>
                 <div class="glass-controls">
                     <div class="glass-group-title">玻璃</div>
                     <div class="pw-slider-row">
                         <span>透明度</span>
-                        <input type="range" class="pw-slider" id="glassOpacity" min="0" max="100" value="35" oninput="updateGlassDemo()">
-                        <strong id="glassOpacityVal">0.35</strong>
+                        <input type="range" class="pw-slider" id="glassOpacity" min="0" max="100" value="70" oninput="updateGlassDemo()">
+                        <strong id="glassOpacityVal">0.70</strong>
                     </div>
                     <div class="pw-slider-row">
                         <span>模糊</span>
-                        <input type="range" class="pw-slider" id="glassBlur" min="0" max="30" value="8" oninput="updateGlassDemo()">
-                        <strong id="glassBlurVal">8px</strong>
+                        <input type="range" class="pw-slider" id="glassBlur" min="0" max="30" value="20" oninput="updateGlassDemo()">
+                        <strong id="glassBlurVal">20px</strong>
                     </div>
                     <div class="pw-slider-row">
                         <span>饱和度</span>
@@ -352,6 +352,17 @@
                         <button type="button" class="pw-seg-btn" data-value="var(--shadow-md)" onclick="selectGlassShadow(this)">md</button>
                         <button type="button" class="pw-seg-btn active" data-value="var(--shadow-lg)" onclick="selectGlassShadow(this)">lg</button>
                         <button type="button" class="pw-seg-btn" data-value="var(--shadow-xxl)" onclick="selectGlassShadow(this)">xxl</button>
+                    </div>
+                    <div class="glass-group-title">深色模式</div>
+                    <div class="glass-tone-row">
+                        <div class="pw-switch-row">
+                            <span>背景</span>
+                            <label class="pw-switch"><input type="checkbox" id="glassBgDark" onchange="glassToneChanged('bg')"><span class="pw-switch-track"></span></label>
+                        </div>
+                        <div class="pw-switch-row">
+                            <span>玻璃</span>
+                            <label class="pw-switch"><input type="checkbox" id="glassBoxDark" onchange="glassToneChanged('box')"><span class="pw-switch-track"></span></label>
+                        </div>
                     </div>
                     <button onclick="resetGlassDemo()" class="glass-reset-btn">重置</button>
                 </div>

@@ -121,7 +121,9 @@ window.updateGlassDemo = function () {
     document.getElementById('glassFogRadiusVal').textContent = fogRadius + 'px';
 
     var box = document.getElementById('glassDemoBox');
-    box.style.background = 'rgba(244, 246, 254, ' + opacity + ')';
+    var boxDark = document.getElementById('glassBoxDark').checked;
+    box.classList.toggle('glass-demo-box-dark', boxDark);
+    box.style.background = (boxDark ? 'rgba(28, 28, 40, ' : 'rgba(244, 246, 254, ') + opacity + ')';
     box.style.backdropFilter = 'blur(' + blur + 'px) saturate(' + sat + '%)';
     box.style.webkitBackdropFilter = 'blur(' + blur + 'px) saturate(' + sat + '%)';
     box.style.border = '1px solid rgba(255, 255, 255, ' + border + ')';
@@ -142,10 +144,23 @@ window.selectGlassShadow = function (btn) {
     window.updateGlassDemo();
 };
 
+// 玻璃态深浅切换：背景深色由叠层淡入实现，玻璃的填充色由 updateGlassDemo 按开关状态写入；
+// 过渡类只在切换瞬间挂上，滑块拖动不经过它
+window.glassToneChanged = function (kind) {
+    if (kind === 'bg') {
+        document.getElementById('glassDemoBg').classList.toggle('glass-demo-bg-dark', document.getElementById('glassBgDark').checked);
+    } else {
+        var box = document.getElementById('glassDemoBox');
+        box.classList.add('glass-tone-animating');
+        window.updateGlassDemo();
+        setTimeout(function () { box.classList.remove('glass-tone-animating'); }, 350);
+    }
+};
+
 // 玻璃态重置
 window.resetGlassDemo = function () {
-    document.getElementById('glassOpacity').value = 35;
-    document.getElementById('glassBlur').value = 8;
+    document.getElementById('glassOpacity').value = 70;
+    document.getElementById('glassBlur').value = 20;
     document.getElementById('glassSat').value = 180;
     document.getElementById('glassBorder').value = 45;
     document.getElementById('glassEdgeTop').value = 100;

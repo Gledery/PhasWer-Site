@@ -417,16 +417,19 @@
 }
 .glass-demo-box {
     width: 260px; height: 260px; padding: 32px;
-    border-radius: 30px;
+    border-radius: var(--radius-lg);
     text-align: center; position: relative; z-index: 2;
-    background: rgba(244, 246, 254, 0.35);
-    backdrop-filter: blur(8px) saturate(180%);
-    -webkit-backdrop-filter: blur(8px) saturate(180%);
+    background: rgba(244, 246, 254, 0.7);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.45);
     box-shadow: var(--glass-edge-glow), var(--shadow-lg);
     font-size: 16px; color: #333; font-weight: 500;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
     display: flex; align-items: center; justify-content: center;
+}
+/* 过渡只在深色模式开关切换时启用，滑块拖动即时响应 */
+.glass-demo-box.glass-tone-animating {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 .glass-controls {
     align-self: center;
@@ -449,6 +452,27 @@
 .glass-group-title:first-child {
     margin-top: 0;
 }
+.glass-tone-row {
+    display: flex; align-items: center; gap: 24px;
+}
+
+/* 深浅切换：深色沿用 frostart 暗色配方的取值，叠层淡入实现颜色过渡 */
+.glass-demo-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+.glass-demo-bg.glass-demo-bg-dark::after { opacity: 1; }
+.glass-bg-text-main { font-size: 20px; font-weight: 700; color: #333; transition: color 0.3s ease; }
+.glass-bg-text-sub { font-size: 14px; color: #666; line-height: 1.6; transition: color 0.3s ease; }
+.glass-bg-text-abc { font-size: 11px; color: #999; transition: color 0.3s ease; }
+.glass-demo-bg-dark .glass-bg-text-main { color: #f0f0f8; }
+.glass-demo-bg-dark .glass-bg-text-sub { color: #b8b8c8; }
+.glass-demo-bg-dark .glass-bg-text-abc { color: #888898; }
+.glass-demo-box.glass-demo-box-dark { color: #f0f0f8; }
 
 .bg-demo-glass {
     position: absolute;
