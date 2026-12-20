@@ -123,16 +123,17 @@ window.updateGlassDemo = function () {
     var box = document.getElementById('glassDemoBox');
     var boxDark = document.getElementById('glassBoxDark').checked;
     box.classList.toggle('glass-demo-box-dark', boxDark);
-    box.style.background = (boxDark ? 'rgba(28, 28, 40, ' : 'rgba(244, 246, 254, ') + opacity + ')';
+    box.style.background = (boxDark ? 'rgba(43, 46, 52, ' : 'rgba(244, 246, 254, ') + opacity + ')';
     box.style.backdropFilter = 'blur(' + blur + 'px) saturate(' + sat + '%)';
     box.style.webkitBackdropFilter = 'blur(' + blur + 'px) saturate(' + sat + '%)';
     box.style.border = '1px solid rgba(255, 255, 255, ' + border + ')';
 
-    // 边缘泛光的三条内阴影分量独立调节，100% 即 --glass-edge-glow 的原值
+    // 边缘泛光的三条内阴影分量独立调节，100% 即当前深浅下令牌的原值；深色泛光基准低于浅色
+    var glowBase = boxDark ? { top: 0.12, bottom: 0.05, fog: 0.06 } : { top: 0.34, bottom: 0.14, fog: 0.6 };
     var shadows = [];
-    if (edgeTop > 0) shadows.push('inset 1px 1px 1px -0.5px rgba(255, 255, 255, ' + Math.min(1, 0.34 * edgeTop).toFixed(2) + ')');
-    if (edgeBottom > 0) shadows.push('inset -1px -1px 1px -0.5px rgba(255, 255, 255, ' + Math.min(1, 0.14 * edgeBottom).toFixed(2) + ')');
-    if (fog > 0 && fogRadius > 0) shadows.push('inset 0 0 ' + fogRadius + 'px rgba(255, 255, 255, ' + Math.min(1, 0.6 * fog).toFixed(2) + ')');
+    if (edgeTop > 0) shadows.push('inset 1px 1px 1px -0.5px rgba(255, 255, 255, ' + Math.min(1, glowBase.top * edgeTop).toFixed(2) + ')');
+    if (edgeBottom > 0) shadows.push('inset -1px -1px 1px -0.5px rgba(255, 255, 255, ' + Math.min(1, glowBase.bottom * edgeBottom).toFixed(2) + ')');
+    if (fog > 0 && fogRadius > 0) shadows.push('inset 0 0 ' + fogRadius + 'px rgba(255, 255, 255, ' + Math.min(1, glowBase.fog * fog).toFixed(2) + ')');
     if (shadow !== 'none') shadows.push(shadow);
     box.style.boxShadow = shadows.join(', ') || 'none';
 };

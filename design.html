@@ -505,7 +505,7 @@
 
         <div class="subsection">
             <h3 class="subsection-title">Frostart 按钮变体 <span class="src-tag fs">FS</span></h3>
-            <p class="subsection-desc">为Frostart开发的按钮变体，包括确认 / 取消 / 危险 / 文字按钮四种，统一使用 16px 圆角，其中确认和文字按钮遵循用户设置的 accent-color</p>
+            <p class="subsection-desc">为Frostart开发的按钮变体：确认 / 取消是模态按钮，危险按钮是操作按钮的危险色变体，文字按钮用于轻量操作，确认与文字按钮遵循用户设置的 accent-color</p>
             <div class="demo-stage fs-accent">
                 <button class="demo-confirm-btn">确认</button>
                 <button class="demo-cancel-btn">取消</button>
@@ -517,18 +517,17 @@
 <span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"confirm-btn"</span><span class="tag">&gt;</span>确认<span class="tag">&lt;/button&gt;</span><br>
 <span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"cancel-btn"</span><span class="tag">&gt;</span>取消<span class="tag">&lt;/button&gt;</span><br>
 <span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"danger-btn"</span><span class="tag">&gt;</span>删除<span class="tag">&lt;/button&gt;</span><br><br>
-<span class="comment">/* CSS 实现 - 确认按钮 */</span><br>
-<span class="sel">.confirm-btn</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">14px 20px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">16px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">var(--accent-color)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">color</span><span class="punc">:</span> <span class="val">#fff</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-<span class="punc">}</span><br>
-<span class="sel">.confirm-btn:hover</span> <span class="punc">{</span> <span class="prop">filter</span><span class="punc">:</span> <span class="val">brightness(0.9)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="comment">/* CSS 实现 - 模态按钮基座 */</span><br>
+<span class="sel">.modal-btn</span> <span class="punc">{</span> <span class="prop">flex</span><span class="punc">:</span> <span class="val">1</span><span class="punc">;</span> <span class="prop">padding</span><span class="punc">:</span> <span class="val">14px 20px</span><span class="punc">;</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-sm)</span><span class="punc">;</span> <span class="prop">font-size</span><span class="punc">:</span> <span class="val">15px</span><span class="punc">;</span> <span class="prop">font-weight</span><span class="punc">:</span> <span class="val">500</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">transform var(--time-fast) ease, background-color var(--time-fast) ease, box-shadow var(--time-fast) ease</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">.confirm-btn</span> <span class="punc">{</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--accent-color)</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-on-accent)</span><span class="punc">;</span> <span class="prop">border</span><span class="punc">:</span> <span class="val">1px solid var(--border-surface)</span><span class="punc">;</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--glass-edge-glow)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">.confirm-btn:hover</span> <span class="punc">{</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">color-mix(in srgb, var(--accent-color) 86%, #000)</span><span class="punc">;</span> <span class="punc">}</span><br>
 <span class="sel">.confirm-btn:active</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(0.85)</span><span class="punc">;</span> <span class="punc">}</span><br><br>
-<span class="comment">/* cancel-btn 用 border + 透明背景 */</span><br>
-<span class="comment">/* danger-btn 用红色系背景 */</span>
+<span class="comment">/* cancel-btn：玻璃面按钮，hover 抬升阴影 */</span><br>
+<span class="sel">.cancel-btn</span> <span class="punc">{</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--bg-secondary)</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-secondary)</span><span class="punc">;</span> <span class="prop">border</span><span class="punc">:</span> <span class="val">1px solid var(--border-surface)</span><span class="punc">;</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-sm), var(--glass-edge-glow)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">.cancel-btn:hover</span> <span class="punc">{</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--bg-hover)</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-primary)</span><span class="punc">;</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-md), var(--glass-edge-glow)</span><span class="punc">;</span> <span class="punc">}</span><br><br>
+<span class="comment">/* danger-btn：操作按钮的危险色变体，颜色走 danger 令牌 */</span><br>
+<span class="sel">.action-btn.danger-btn</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--danger-strong)</span><span class="punc">;</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">color-mix(in srgb, var(--danger-fg) 8%, transparent)</span><span class="punc">;</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">color-mix(in srgb, var(--danger-fg) 20%, transparent)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
         </div>
 
@@ -556,11 +555,18 @@
 <span class="tag">&lt;/div&gt;</span><br><br>
 <span class="comment">/* CSS 实现 - .dark 重定义变量 */</span><br>
 <span class="sel">.dark</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">--text-primary</span><span class="punc">:</span> <span class="val">#f5f5f7</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--text-secondary</span><span class="punc">:</span> <span class="val">#aaa</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--bg-primary</span><span class="punc">:</span> <span class="val">#1a1a1c</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--bg-card</span><span class="punc">:</span> <span class="val">rgba(40, 40, 42, 0.6)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--accent-color</span><span class="punc">:</span> <span class="val">#7c8cff</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--text-primary</span><span class="punc">:</span> <span class="val">#f0f0f8</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--text-secondary</span><span class="punc">:</span> <span class="val">#b8b8c8</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--text-muted</span><span class="punc">:</span> <span class="val">#888898</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--bg-primary</span><span class="punc">:</span> <span class="val">rgba(43, 46, 52, 0.7)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--bg-secondary</span><span class="punc">:</span> <span class="val">rgba(131, 131, 145, 0.14)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--border-glass</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.2)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--accent-color</span><span class="punc">:</span> <span class="val">#7c8aef</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="comment">/* 暗色泛光分量：亮线与白雾都低于浅色 */</span><br>
+&nbsp;&nbsp;<span class="prop">--edge-glow-c1</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.12)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--edge-glow-c2</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.05)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--edge-glow-c3</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.06)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--edge-glow-c4</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.08)</span><span class="punc">;</span><br>
 <span class="punc">}</span>
             </div>
         </div>

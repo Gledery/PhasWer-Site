@@ -1105,13 +1105,13 @@
     --text-primary: #f0f0f8;
     --text-secondary: #b8b8c8;
     --text-muted: #888898;
-    --bg-primary: rgba(28, 28, 40, 0.7);
-    --bg-secondary: rgba(28, 28, 40, calc(0.7 * 0.85));
+    --bg-primary: rgba(43, 46, 52, 0.7);
+    --bg-secondary: rgba(131, 131, 145, 0.14);
     --bg-hover: rgba(255, 255, 255, 0.08);
     --bg-active: rgba(255, 255, 255, 0.15);
-    --bg-dock: rgba(28, 28, 40, 0.7);
-    --bg-card: rgba(28, 28, 40, 0.55);
-    --bg-button: rgba(28, 28, 40, 0.6);
+    --bg-dock: rgba(43, 46, 52, 0.7);
+    --bg-card: rgba(43, 46, 52, 0.55);
+    --bg-button: rgba(43, 46, 52, 0.6);
     --border-glass: 1px solid rgba(255, 255, 255, 0.2);
     --divider-color: rgba(255, 255, 255, 0.1);
     --color-divider: rgba(255, 255, 255, 0.1);
@@ -1121,6 +1121,21 @@
     --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
     --shadow-inset: inset 0 3px 8px rgba(0, 0, 0, 0.2);
+    /* 暗色泛光对齐 frostart 暗色分量：亮线与白雾都低于浅色约三倍 */
+    --glass-edge-glow: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.12), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.05), inset 0 0 10px rgba(255, 255, 255, 0.06);
+    --glass-edge-glow-elevated: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.12), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.05), inset 0 0 14px rgba(255, 255, 255, 0.08);
+}
+
+/* 暗色舞台的危险色走 frostart 暗色变体 */
+.demo-stage.dark .demo-danger-btn {
+    color: #ff8080;
+    background-color: rgba(255, 107, 107, 0.08);
+    border-color: rgba(255, 107, 107, 0.2);
+}
+
+.demo-stage.dark .demo-danger-btn:hover {
+    color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.14);
 }
 
 /* 模拟 accent-color 环境 */
@@ -1409,20 +1424,22 @@
 
 /* Frostart danger-btn */
 .demo-danger-btn {
-    padding: 10px 20px;
+    padding: 11px 18px;
     border-radius: var(--radius-sm);
     color: #c93535;
     background-color: rgba(217, 69, 69, 0.08);
     border: 1px solid rgba(217, 69, 69, 0.2);
+    box-shadow: var(--shadow-sm), var(--glass-edge-glow);
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13.5px;
     font-family: inherit;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease;
+    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-danger-btn:hover {
     background-color: rgba(217, 69, 69, 0.14);
     color: #b52828;
+    box-shadow: var(--shadow-md), var(--glass-edge-glow);
 }
 
 .demo-danger-btn:active {
@@ -1432,15 +1449,16 @@
 /* Frostart confirm-btn */
 .demo-confirm-btn {
     padding: 14px 20px;
-    border-radius: 16px;
+    border-radius: var(--radius-sm);
     font-size: 15px;
     font-weight: 500;
-    border: none;
+    border: 1px solid var(--border-surface);
+    box-shadow: var(--glass-edge-glow);
     cursor: pointer;
     font-family: inherit;
     background-color: var(--accent-color);
     color: #fff;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease;
+    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-confirm-btn:hover {
@@ -1454,20 +1472,22 @@
 /* Frostart cancel-btn */
 .demo-cancel-btn {
     padding: 14px 20px;
-    border-radius: 16px;
+    border-radius: var(--radius-sm);
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
     font-family: inherit;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: var(--bg-secondary);
     color: var(--text-secondary);
-    border: var(--border-glass);
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease;
+    border: 1px solid var(--border-surface);
+    box-shadow: var(--shadow-sm), var(--glass-edge-glow);
+    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-cancel-btn:hover {
     background-color: var(--bg-hover);
     color: var(--text-primary);
+    box-shadow: var(--shadow-md), var(--glass-edge-glow);
 }
 
 .demo-cancel-btn:active {
@@ -1479,12 +1499,12 @@
     padding: 4px 10px;
     font-size: 12px;
     color: var(--accent-color);
-    border-radius: 16px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
     border: none;
     background: none;
     font-family: inherit;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease;
+    transition: transform var(--time-fast) var(--easing-standard), background-color var(--time-fast) var(--easing-standard);
 }
 
 .demo-text-btn:hover {
