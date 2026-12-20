@@ -990,17 +990,17 @@
 &nbsp;&nbsp;<span class="prop">position</span><span class="punc">:</span> <span class="val">relative</span><span class="punc">;</span> <span class="prop">width</span><span class="punc">:</span> <span class="val">100%</span><span class="punc">;</span> <span class="prop">height</span><span class="punc">:</span> <span class="val">56px</span><span class="punc">;</span> <span class="prop">cursor</span><span class="punc">:</span> <span class="val">pointer</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">2px solid color-mix(in srgb, var(--preset-edge) 40%, transparent)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-sm)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">transform .15s var(--easing-standard), border-color .15s var(--easing-standard)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">transform var(--time-fast) var(--easing-standard), border-color var(--time-fast) var(--easing-standard)</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
 <span class="comment">/* 选中标记：右下角对勾，弹性出现 / 收起 */</span><br>
 <span class="sel">.gradient-preset::after</span> <span class="punc">{</span><br>
 &nbsp;&nbsp;<span class="prop">content</span><span class="punc">:</span> <span class="val">""</span><span class="punc">;</span> <span class="prop">position</span><span class="punc">:</span> <span class="val">absolute</span><span class="punc">;</span> <span class="prop">right</span><span class="punc">:</span> <span class="val">9px</span><span class="punc">;</span> <span class="prop">bottom</span><span class="punc">:</span> <span class="val">8px</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">width</span><span class="punc">:</span> <span class="val">5px</span><span class="punc">;</span> <span class="prop">height</span><span class="punc">:</span> <span class="val">9px</span><span class="punc">;</span> <span class="prop">border-right</span><span class="punc">:</span> <span class="val">2px solid var(--preset-edge)</span><span class="punc">;</span> <span class="prop">border-bottom</span><span class="punc">:</span> <span class="val">2px solid var(--preset-edge)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">transform</span><span class="punc">:</span> <span class="val">rotate(45deg) scale(0)</span><span class="punc">;</span> <span class="prop">opacity</span><span class="punc">:</span> <span class="val">0</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">transform .3s var(--easing-elastic), opacity .15s var(--easing-standard)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">transform var(--time-normal) var(--easing-elastic), opacity var(--time-fast) var(--easing-standard)</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
 <span class="sel">.gradient-preset.active::after</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">rotate(45deg) scale(1)</span><span class="punc">;</span> <span class="prop">opacity</span><span class="punc">:</span> <span class="val">1</span><span class="punc">;</span> <span class="punc">}</span><br>
-<span class="sel">.gradient-preset:hover</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(1.1)</span><span class="punc">;</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">var(--preset-edge)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">@media (hover: hover)</span> <span class="punc">{</span> <span class="sel">.gradient-preset:hover</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(1.1)</span><span class="punc">;</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">var(--preset-edge)</span><span class="punc">;</span> <span class="punc">}</span> <span class="punc">}</span><br>
 <span class="sel">.gradient-preset:active</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(0.85)</span><span class="punc">;</span> <span class="punc">}</span><br>
 <span class="comment">/* 选中：边框全彩 + 右下角对勾，不再叠粗环 */</span><br>
 <span class="sel">.gradient-preset.active</span> <span class="punc">{</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">var(--preset-edge)</span><span class="punc">;</span> <span class="punc">}</span>
@@ -1027,17 +1027,18 @@
 <span class="comment">/* HTML 结构 */</span><br>
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"number"</span> <span class="attr">class</span>=<span class="str">"pw-number"</span> <span class="attr">value</span>=<span class="str">"128"</span><span class="tag">&gt;</span><br>
 <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="str">"pw-unit"</span><span class="tag">&gt;</span>MB<span class="tag">&lt;/span&gt;</span><br><br>
-<span class="comment">/* CSS 实现 - 隐藏原生 spin button */</span><br>
+<span class="comment">/* CSS 实现 */</span><br>
 <span class="sel">.pw-number</span> <span class="punc">{</span><br>
 &nbsp;&nbsp;<span class="prop">-webkit-appearance</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">8px 12px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">var(--border-glass)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-sm)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">width</span><span class="punc">:</span> <span class="val">76px</span><span class="punc">;</span> <span class="prop">padding</span><span class="punc">:</span> <span class="val">8px 10px</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">var(--border-light)</span><span class="punc">;</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-pill)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.55)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">font-size</span><span class="punc">:</span> <span class="val">14px</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-primary)</span><span class="punc">;</span> <span class="prop">text-align</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-sm)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color var(--time-fast) ease, background var(--time-fast) ease</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
-<span class="sel">.pw-number::-webkit-inner-spin-button</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">-webkit-appearance</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">display</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-<span class="punc">}</span>
+<span class="sel">.pw-number::-webkit-outer-spin-button, .pw-number::-webkit-inner-spin-button</span> <span class="punc">{</span> <span class="prop">-webkit-appearance</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">margin</span><span class="punc">:</span> <span class="val">0</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">.pw-number:focus</span> <span class="punc">{</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">var(--accent, #a2ceff)</span><span class="punc">;</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.85)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
         </div>
 
@@ -1061,14 +1062,15 @@
 &nbsp;&nbsp;<span class="tag">&lt;input</span> <span class="attr">class</span>=<span class="str">"settings-search-input"</span> <span class="attr">placeholder</span>=<span class="str">"搜索设置项..."</span><span class="tag">&gt;</span><br>
 <span class="tag">&lt;/div&gt;</span><br><br>
 <span class="sel">.settings-search</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">height</span><span class="punc">:</span> <span class="val">44px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">9999px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255,255,255,0.5)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">var(--border-glass)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-sm)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">align-items</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span> <span class="prop">align-items</span><span class="punc">:</span> <span class="val">center</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">0 14px</span><span class="punc">;</span> <span class="prop">height</span><span class="punc">:</span> <span class="val">var(--settings-search-height)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--bg-secondary)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">1px solid var(--border-surface)</span><span class="punc">;</span> <span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-pill)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-sm), var(--glass-edge-glow)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">box-shadow var(--time-normal) ease, transform var(--time-normal) ease</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
+<span class="sel">.settings-search:hover</span> <span class="punc">{</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-md), var(--glass-edge-glow)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">.settings-search:focus-within</span> <span class="punc">{</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">0 0 0 3px color-mix(in srgb, var(--accent-color) 18%, transparent), var(--shadow-md), var(--glass-edge-glow)</span><span class="punc">;</span> <span class="punc">}</span><br>
 <span class="sel">.settings-search-input</span> <span class="punc">{</span> <span class="prop">border</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">transparent</span><span class="punc">;</span> <span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">flex</span><span class="punc">:</span> <span class="val">1</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
 
@@ -1085,13 +1087,14 @@
 <span class="sel">input[type="password"]</span> <span class="punc">{</span><br>
 &nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">14px 20px</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">9999px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">2px solid rgba(255,255,255,0.3)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255,255,255,0.5)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-inset)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">var(--border-glass)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.5)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">font-size</span><span class="punc">:</span> <span class="val">14px</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-primary)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">background-color 0.3s ease</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">background-color var(--time-normal) ease</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--glass-edge-glow), var(--shadow-inset)</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
-<span class="sel">input[type="password"]:focus</span> <span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255,255,255,0.7)</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">input[type="password"]:focus</span> <span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.7)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
 
             <!-- 类型3：批量重命名（PhasWer image-tools：胶囊+聚焦蓝边） -->
@@ -1107,12 +1110,13 @@
 <span class="sel">.rename-input</span> <span class="punc">{</span><br>
 &nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">10px 20px</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">9999px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">1.5px solid rgba(255,255,255,0.3)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255,255,255,0.4)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">var(--border-glass)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">var(--bg-button)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">font-size</span><span class="punc">:</span> <span class="val">15px</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-primary)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color 0.2s ease</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color var(--time-fast) ease</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
-<span class="sel">.rename-input:focus</span> <span class="punc">{</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">rgba(162,206,255,0.6)</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.rename-input:focus</span> <span class="punc">{</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">rgba(162, 206, 255, 0.6)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
 
             <!-- 类型4：EXIF字段（PhasWer image-tools：8px紧凑圆角） -->
@@ -1127,13 +1131,13 @@
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"text"</span> <span class="attr">class</span>=<span class="str">"exif-field-input"</span> <span class="attr">placeholder</span>=<span class="str">"Canon EOS R5"</span><span class="tag">&gt;</span><br><br>
 <span class="sel">.exif-field-input</span> <span class="punc">{</span><br>
 &nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">5px 8px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">1.5px solid rgba(0,0,0,0.1)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">1.5px solid rgba(0, 0, 0, 0.1)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">8px</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">font-size</span><span class="punc">:</span> <span class="val">13px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255,255,255,0.6)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color 0.2s ease</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.6)</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">#333</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color var(--time-fast) ease</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
-<span class="sel">.exif-field-input:focus</span> <span class="punc">{</span> <span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">rgba(162,206,255,0.6)</span><span class="punc">;</span> <span class="punc">}</span>
+<span class="sel">.exif-field-input:focus</span> <span class="punc">{</span> <span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">border-color</span><span class="punc">:</span> <span class="val">rgba(162, 206, 255, 0.6)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
 
             <!-- 类型5：小输入框（Frostart：16px自包含） -->
@@ -1147,13 +1151,13 @@
 <span class="comment">/* ===== 类型5：小输入框（16px自包含） ===== */</span><br>
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"text"</span> <span class="attr">class</span>=<span class="str">"text-input"</span> <span class="attr">placeholder</span>=<span class="str">"网站名称"</span><span class="tag">&gt;</span><br><br>
 <span class="sel">.text-input</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">10px 14px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">16px</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">rgba(255,255,255,0.5)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">var(--border-glass)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-sm)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">13px 16px</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-sm)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--bg-secondary)</span><span class="punc">;</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-primary)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">font-size</span><span class="punc">:</span> <span class="val">14px</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">border</span><span class="punc">:</span> <span class="val">1px solid var(--border-surface)</span><span class="punc">;</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--shadow-sm), var(--glass-edge-glow)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">outline</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">background-color 0.15s ease</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">border-color var(--time-instant) ease, background-color var(--time-instant) ease, box-shadow var(--time-fast) var(--easing-standard)</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
 <span class="sel">.text-input:focus</span> <span class="punc">{</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--bg-hover)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
