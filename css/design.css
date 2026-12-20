@@ -1077,6 +1077,56 @@
     flex-wrap: wrap;
     gap: 16px;
     min-height: 80px;
+    position: relative;
+    isolation: isolate;
+    /* 深浅切换的插值机制：注册化颜色令牌在舞台层统一过渡（对齐 frostart 的主题过渡） */
+    transition:
+        color var(--time-slow) ease,
+        --text-primary var(--time-slow) ease,
+        --text-secondary var(--time-slow) ease,
+        --text-muted var(--time-slow) ease,
+        --bg-primary var(--time-slow) ease,
+        --bg-secondary var(--time-slow) ease,
+        --bg-hover var(--time-slow) ease,
+        --bg-active var(--time-slow) ease,
+        --bg-dock var(--time-slow) ease,
+        --bg-card var(--time-slow) ease,
+        --bg-button var(--time-slow) ease,
+        --bg-gallery var(--time-slow) ease,
+        --divider-color var(--time-slow) ease,
+        --color-divider var(--time-slow) ease,
+        --accent-color var(--time-slow) ease,
+        --accent var(--time-slow) ease,
+        --border-surface var(--time-slow) ease,
+        --surface-menu var(--time-slow) ease,
+        --edge-glow-c1 var(--time-slow) ease,
+        --edge-glow-c2 var(--time-slow) ease,
+        --edge-glow-c3 var(--time-slow) ease,
+        --edge-glow-c4 var(--time-slow) ease;
+    /* 边缘泛光：几何固定，颜色分量注册化后随深浅开关插值 */
+    --edge-glow-c1: rgba(255, 255, 255, 0.34);
+    --edge-glow-c2: rgba(255, 255, 255, 0.14);
+    --edge-glow-c3: rgba(255, 255, 255, 0.6);
+    --edge-glow-c4: rgba(255, 255, 255, 0.62);
+    --glass-edge-glow: inset 1px 1px 1px -0.5px var(--edge-glow-c1), inset -1px -1px 1px -0.5px var(--edge-glow-c2), inset 0 0 10px var(--edge-glow-c3);
+    --glass-edge-glow-elevated: inset 1px 1px 1px -0.5px var(--edge-glow-c1), inset -1px -1px 1px -0.5px var(--edge-glow-c2), inset 0 0 14px var(--edge-glow-c4);
+}
+
+/* 深色渐变底放在独立图层上做透明度过渡，浅色底色保持不变 */
+.demo-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--time-slow) ease;
+}
+
+.demo-stage.dark::before {
+    opacity: 1;
 }
 
 .demo-stage.col {
@@ -1098,47 +1148,44 @@
     margin-top: 20px;
 }
 
-/* 深色演示舞台：用于展示 Frostart 暗色态组件 */
-.demo-stage.dark {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    color: #f0f0f8;
-    --text-primary: #f0f0f8;
-    --text-secondary: #b8b8c8;
-    --text-muted: #888898;
-    --bg-primary: rgba(43, 46, 52, 0.7);
-    --bg-secondary: rgba(131, 131, 145, 0.14);
-    --bg-hover: rgba(255, 255, 255, 0.08);
-    --bg-active: rgba(255, 255, 255, 0.15);
-    --bg-dock: rgba(43, 46, 52, 0.7);
-    --bg-card: rgba(43, 46, 52, 0.55);
-    --bg-button: rgba(43, 46, 52, 0.6);
-    --border-glass: 1px solid rgba(255, 255, 255, 0.2);
-    --divider-color: rgba(255, 255, 255, 0.1);
-    --color-divider: rgba(255, 255, 255, 0.1);
-    --accent-color: #7c8aef;
-    --accent: #7c8aef;
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
-    --shadow-inset: inset 0 3px 8px rgba(0, 0, 0, 0.2);
-    /* 暗色泛光对齐 frostart 暗色分量：亮线与白雾都低于浅色约三倍 */
-    --glass-edge-glow: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.12), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.05), inset 0 0 10px rgba(255, 255, 255, 0.06);
-    --glass-edge-glow-elevated: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.12), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.05), inset 0 0 14px rgba(255, 255, 255, 0.08);
+/* 演示舞台深浅切换的插值机制：颜色型令牌注册为类型化属性，
+   并在 .demo-stage 上挂 transition，切换 .dark 时整套颜色随 0.8s 插值过渡，
+   与 frostart 的主题过渡机制一致；边缘泛光拆成 c1-c4 分量组合以获得同样的平滑 */
+@property --text-primary { syntax: '<color>'; inherits: true; initial-value: #1a1a2a; }
+@property --text-secondary { syntax: '<color>'; inherits: true; initial-value: #4a4a5a; }
+@property --text-muted { syntax: '<color>'; inherits: true; initial-value: #6a6a7a; }
+@property --bg-primary { syntax: '<color>'; inherits: true; initial-value: rgba(244, 246, 254, 0.7); }
+@property --bg-secondary { syntax: '<color>'; inherits: true; initial-value: rgba(244, 246, 254, 0.49); }
+@property --bg-hover { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.05); }
+@property --bg-active { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.1); }
+@property --bg-dock { syntax: '<color>'; inherits: true; initial-value: rgba(244, 246, 254, 0.4); }
+@property --bg-card { syntax: '<color>'; inherits: true; initial-value: rgba(244, 246, 254, 0.35); }
+@property --bg-button { syntax: '<color>'; inherits: true; initial-value: rgba(244, 246, 254, 0.4); }
+@property --bg-gallery { syntax: '<color>'; inherits: true; initial-value: rgba(244, 246, 254, 0.4); }
+@property --divider-color { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.1); }
+@property --color-divider { syntax: '<color>'; inherits: true; initial-value: rgba(0, 0, 0, 0.2); }
+@property --accent-color { syntax: '<color>'; inherits: true; initial-value: #a2ceff; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #a2ceff; }
+@property --border-surface { syntax: '<color>'; inherits: true; initial-value: rgb(131, 131, 145, 0.26); }
+@property --surface-menu { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.68); }
+@property --edge-glow-c1 { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.34); }
+@property --edge-glow-c2 { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.14); }
+@property --edge-glow-c3 { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.6); }
+@property --edge-glow-c4 { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.62); }
+
+/* 舞台深浅开关行：贴在 FS 演示舞台上方，勾选时给舞台挂 .dark */
+.stage-dark-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
 }
 
-/* 暗色舞台的危险色走 frostart 暗色变体 */
-.demo-stage.dark .demo-danger-btn {
-    color: #ff8080;
-    background-color: rgba(255, 107, 107, 0.08);
-    border-color: rgba(255, 107, 107, 0.2);
-}
-
-.demo-stage.dark .demo-danger-btn:hover {
-    color: #ff6b6b;
-    background-color: rgba(255, 107, 107, 0.14);
-}
-
-/* 模拟 accent-color 环境 */
+/* 模拟 accent-color 环境：frostart 浅色组件的取值环境。
+   必须先于 .demo-stage.dark 声明，深浅开关叠加时深色令牌才能覆盖浅色值 */
 .demo-stage.fs-accent {
     --accent-color: #5b6ee1;
     --accent: #5b6ee1;
@@ -1153,8 +1200,143 @@
     --radius-md: 24px;
     --radius-lg: 32px;
     --divider-color: rgba(0, 0, 0, 0.1);
+    --border-surface: rgb(131, 131, 145, 0.26);
 }
 
+/* 深色舞台令牌组：舞台挂 .dark，或挂 body 的浮层弹出时由 JS 加 .dark；
+   这里只放令牌与文字色，背景由下面的舞台规则单独给 */
+.demo-stage.dark,
+.demo-modal-overlay.dark,
+.demo-context-menu.dark {
+    color: #f0f0f8;
+    --text-primary: #f0f0f8;
+    --text-secondary: #b8b8c8;
+    --text-muted: #888898;
+    --bg-primary: rgba(43, 46, 52, 0.7);
+    --bg-secondary: rgba(131, 131, 145, 0.14);
+    --bg-hover: rgba(255, 255, 255, 0.08);
+    --bg-active: rgba(255, 255, 255, 0.15);
+    --bg-dock: rgba(43, 46, 52, 0.7);
+    --bg-card: rgba(43, 46, 52, 0.55);
+    --bg-button: rgba(43, 46, 52, 0.6);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.2);
+    --border-surface: rgb(131, 131, 145, 0.22);
+    --border-light: 1px solid rgb(131, 131, 145, 0.22);
+    /* 开关旋钮与 frostart 一致保持白色玻璃填充，不随深色模式变色 */
+    --surface-menu: rgba(255, 255, 255, 0.68);
+    --bg-gallery: rgba(43, 46, 52, 0.5);
+    --divider-color: rgba(255, 255, 255, 0.1);
+    --color-divider: rgba(255, 255, 255, 0.1);
+    --accent-color: #7c8aef;
+    --accent: #7c8aef;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-inset: inset 0 3px 8px rgba(0, 0, 0, 0.2);
+    /* 暗色泛光分量：亮线与白雾都低于浅色约三倍，泛光本体由组合表达式引用这些分量 */
+    --edge-glow-c1: rgba(255, 255, 255, 0.12);
+    --edge-glow-c2: rgba(255, 255, 255, 0.05);
+    --edge-glow-c3: rgba(255, 255, 255, 0.06);
+    --edge-glow-c4: rgba(255, 255, 255, 0.08);
+    --glass-edge-glow: inset 1px 1px 1px -0.5px var(--edge-glow-c1), inset -1px -1px 1px -0.5px var(--edge-glow-c2), inset 0 0 10px var(--edge-glow-c3);
+    --glass-edge-glow-elevated: inset 1px 1px 1px -0.5px var(--edge-glow-c1), inset -1px -1px 1px -0.5px var(--edge-glow-c2), inset 0 0 14px var(--edge-glow-c4);
+}
+
+/* 暗色舞台的危险色走 frostart 暗色变体（modal 遮罩在 body 下，由 .dark 类覆盖） */
+.demo-stage.dark .demo-danger-btn,
+.demo-modal-overlay.dark .demo-danger-btn {
+    color: #ff8080;
+    background-color: rgba(255, 107, 107, 0.08);
+    border-color: rgba(255, 107, 107, 0.2);
+}
+
+.demo-stage.dark .demo-danger-btn:hover,
+.demo-modal-overlay.dark .demo-danger-btn:hover {
+    color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.14);
+}
+
+.demo-stage.dark .demo-action-btn.danger-btn {
+    color: #ff8080;
+    background-color: rgba(255, 107, 107, 0.08);
+    border-color: rgba(255, 107, 107, 0.2);
+}
+
+.demo-stage.dark .demo-action-btn.danger-btn:hover {
+    color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.14);
+}
+
+/* 暗色舞台内硬编码浅色底色的组件统一换深色玻璃面 */
+.demo-stage.dark .demo-settings-search,
+.demo-stage.dark .demo-text-input-small {
+    background-color: rgba(43, 46, 52, 0.5);
+}
+
+.demo-stage.dark .demo-pw-password {
+    background: rgba(43, 46, 52, 0.5);
+}
+
+.demo-stage.dark .demo-pw-password:focus {
+    background: rgba(43, 46, 52, 0.7);
+}
+
+.demo-stage.dark .demo-rename-input::placeholder {
+    color: #888898;
+}
+
+.demo-stage.dark .demo-rename-input:focus,
+.demo-stage.dark .demo-exif-input:focus {
+    border-color: rgba(124, 138, 239, 0.6);
+}
+
+.demo-stage.dark .demo-exif-input {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(43, 46, 52, 0.6);
+    color: var(--text-primary);
+}
+
+.demo-stage.dark .pw-number {
+    background: rgba(43, 46, 52, 0.6);
+}
+
+.demo-stage.dark .demo-toast {
+    background-color: rgba(43, 46, 52, 0.7);
+}
+
+.demo-stage.dark .demo-toast.error::before {
+    background: #ff6b6b;
+    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.18);
+}
+
+.demo-stage.dark .demo-storage-bar {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.demo-stage.dark .demo-modal,
+.demo-modal-overlay.dark .demo-modal,
+.demo-stage.dark .demo-context-menu,
+.demo-context-menu.dark {
+    background-color: rgba(43, 46, 52, 0.85);
+}
+
+.demo-stage.dark .demo-context-item.danger,
+.demo-context-menu.dark .demo-context-item.danger {
+    color: #ff6b6b;
+}
+
+/* select 菜单与搜索结果浮层自带浅色令牌，深色舞台内换成暗色等值 */
+.demo-stage.dark .demo-select-menu,
+.demo-stage.dark .demo-search-results {
+    --accent-color: #7c8aef;
+    --surface-menu: rgba(43, 46, 52, 0.4);
+    --border-popover: 1px solid rgba(255, 255, 255, 0.12);
+    --text-primary: #f0f0f8;
+    --text-muted: #888898;
+    --bg-hover: rgba(255, 255, 255, 0.08);
+    --bg-active: rgba(255, 255, 255, 0.15);
+}
 
 /* =========================================
    第五部分：Frostart 组件演示样式
@@ -1190,11 +1372,11 @@
     border-radius: 9999px;
     background-color: rgba(255, 255, 255, 0.5);
     border: var(--border-glass);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm), var(--glass-edge-glow);
     padding: 0 14px;
     display: flex;
     align-items: center;
-    transition: box-shadow var(--time-fast) ease;
+    transition: background-color var(--time-normal) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-settings-search:focus-within {
@@ -1282,7 +1464,7 @@
     font-family: inherit;
     background: rgba(255, 255, 255, 0.6);
     color: #333;
-    transition: border-color var(--time-fast) ease;
+    transition: border-color var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease;
 }
 
 .demo-exif-input:focus {
@@ -1323,7 +1505,7 @@
 }
 
 .demo-tab-btn {
-    padding: 10px 18px;
+    padding: 10px 16px;
     border-radius: var(--radius-pill);
     font-size: 14px;
     font-weight: 500;
@@ -1333,7 +1515,7 @@
     border: none;
     background: none;
     font-family: inherit;
-    transition: color var(--time-fast) ease, background-color var(--time-fast) ease, transform var(--time-fast) ease;
+    transition: color var(--time-fast) var(--easing-standard), background-color var(--time-fast) var(--easing-standard), box-shadow var(--time-fast) var(--easing-standard), transform var(--time-fast) var(--easing-standard);
 }
 
 .demo-tab-btn:hover {
@@ -1348,6 +1530,7 @@
 .demo-tab-btn.active {
     color: #fff;
     background-color: var(--accent-color);
+    box-shadow: var(--glass-edge-glow);
 }
 
 .demo-tab-btn.active:hover {
@@ -1376,7 +1559,7 @@
     color: var(--text-secondary);
     cursor: pointer;
     max-width: 120px;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, box-shadow var(--time-fast) ease;
+    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, border-color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-option-btn:hover {
@@ -1404,7 +1587,7 @@
     border: 1px solid var(--border-surface);
     box-shadow: var(--shadow-sm), var(--glass-edge-glow);
     cursor: pointer;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, box-shadow var(--time-fast) ease;
+    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, border-color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-fs-preset:hover {
@@ -1434,7 +1617,7 @@
     cursor: pointer;
     font-size: 13.5px;
     font-family: inherit;
-    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, box-shadow var(--time-fast) ease;
+    transition: transform var(--time-fast) ease, background-color var(--time-fast) ease, color var(--time-fast) ease, border-color var(--time-fast) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-danger-btn:hover {
@@ -1562,6 +1745,7 @@
     -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--saturation-amount));
     border: var(--border-glass);
     box-shadow: var(--glass-edge-glow-elevated), var(--shadow-lg);
+    transition: background-color var(--time-normal) ease, color var(--time-normal) ease, box-shadow var(--time-fast) ease;
 }
 
 .demo-toast::before {
@@ -1587,6 +1771,7 @@
     background: rgba(255, 255, 255, 0.5);
     box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.06);
     overflow: hidden;
+    transition: background-color var(--time-normal) ease, box-shadow var(--time-normal) ease;
 }
 
 .demo-storage-fill {
@@ -1890,6 +2075,8 @@
     transition:
         transform var(--time-fast) ease,
         background-color var(--time-fast) ease,
+        color var(--time-fast) ease,
+        border-color var(--time-fast) ease,
         box-shadow var(--time-fast) ease;
 }
 
@@ -2235,6 +2422,7 @@
     font-size: 13.5px;
     color: var(--text-primary);
     text-align: left;
+    transition: background-color var(--time-normal) ease, color var(--time-normal) ease;
 }
 
 .demo-search-target > * {

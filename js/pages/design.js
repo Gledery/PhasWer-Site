@@ -158,6 +158,13 @@ window.glassToneChanged = function (kind) {
     }
 };
 
+// 演示舞台深浅切换：给紧邻的舞台挂 .dark，整组令牌换成 frostart 暗色值；
+// 挂 body 的浮层（modal 遮罩 / 右键菜单）在弹出时同步加 .dark
+window.stageToneChanged = function (input) {
+    var stage = input.closest('.stage-dark-row').nextElementSibling;
+    stage.classList.toggle('dark', input.checked);
+};
+
 // 玻璃态重置
 window.resetGlassDemo = function () {
     document.getElementById('glassOpacity').value = 70;
@@ -473,7 +480,10 @@ window.resetGlassDemo = function () {
                 '</div>';
             document.body.appendChild(modalOverlay);
 
-            function openModal() { modalOverlay.classList.add('open'); }
+            function openModal() {
+                modalOverlay.classList.toggle('dark', !!(modalDemoBtn.closest && modalDemoBtn.closest('.demo-stage.dark')));
+                modalOverlay.classList.add('open');
+            }
             function closeModal() { modalOverlay.classList.remove('open'); }
 
             modalDemoBtn.addEventListener('click', openModal);
@@ -501,6 +511,7 @@ window.resetGlassDemo = function () {
 
             ctxDemoArea.addEventListener('contextmenu', function (e) {
                 e.preventDefault();
+                ctxMenu.classList.toggle('dark', ctxDemoArea.classList.contains('dark'));
                 ctxMenu.style.left = e.clientX + 'px';
                 ctxMenu.style.top = e.clientY + 'px';
                 ctxMenu.classList.add('show');

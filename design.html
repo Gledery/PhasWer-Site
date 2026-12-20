@@ -506,6 +506,7 @@
         <div class="subsection">
             <h3 class="subsection-title">Frostart 按钮变体 <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">为Frostart开发的按钮变体：确认 / 取消是模态按钮，危险按钮是操作按钮的危险色变体，文字按钮用于轻量操作，确认与文字按钮遵循用户设置的 accent-color</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <button class="demo-confirm-btn">确认</button>
                 <button class="demo-cancel-btn">取消</button>
@@ -533,40 +534,40 @@
 
         <div class="subsection">
             <h3 class="subsection-title">Frostart 暗色态 <span class="src-tag fs">FS</span></h3>
-            <p class="subsection-desc">用深色舞台包裹展示的很帅的 Frostart 的 dark mode 组件！</p>
-            <div class="demo-stage dark" style="gap:20px;">
-                <button class="demo-confirm-btn">确认</button>
-                <button class="demo-cancel-btn">取消</button>
-                <div class="pw-switch-row">
-                    <span>深色模式</span>
-                    <label class="pw-switch"><input type="checkbox" checked><span class="pw-switch-track"></span></label>
-                </div>
-                <span class="demo-spinner"></span>
-                <div style="display:flex;align-items:center;gap:10px;">
-                    <span class="demo-pulse-dot"></span>
-                    <span style="font-size:14px;">有新版本</span>
-                </div>
-            </div>
+            <p class="subsection-desc">frostart 用 data-theme 属性挂载整套暗色令牌，组件本身不做深浅特判就会整体换肤，上面各个演示舞台右上角的深色模式开关就是按这套变量切换的</p>
             <div class="code-block"><span class="copy-btn">复制</span>
 <span class="comment">/* HTML 结构 - 用 .dark 包裹切换深色态 */</span><br>
 <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"demo-stage dark"</span><span class="tag">&gt;</span><br>
 &nbsp;&nbsp;<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="str">"confirm-btn"</span><span class="tag">&gt;</span>确认<span class="tag">&lt;/button&gt;</span><br>
 &nbsp;&nbsp;<span class="tag">&lt;label</span> <span class="attr">class</span>=<span class="str">"pw-switch"</span><span class="tag">&gt;...&lt;/label&gt;</span><br>
 <span class="tag">&lt;/div&gt;</span><br><br>
-<span class="comment">/* CSS 实现 - .dark 重定义变量 */</span><br>
-<span class="sel">.dark</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">--text-primary</span><span class="punc">:</span> <span class="val">#f0f0f8</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--text-secondary</span><span class="punc">:</span> <span class="val">#b8b8c8</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--text-muted</span><span class="punc">:</span> <span class="val">#888898</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--bg-primary</span><span class="punc">:</span> <span class="val">rgba(43, 46, 52, 0.7)</span><span class="punc">;</span><br>
+<span class="comment">/* CSS 实现 - frostart 用 data-theme 属性挂载整套暗色令牌 */</span><br>
+<span class="sel">[data-theme="dark"]</span> <span class="punc">{</span><br>
+&nbsp;&nbsp;<span class="prop">--surface-dark-base</span><span class="punc">:</span> <span class="val">#2b2e34</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--bg-primary</span><span class="punc">:</span> <span class="val">color-mix(in srgb, color-mix(in srgb, var(--surface-dark-base) 97%, white) calc(var(--bg-base-alpha) * 100%), transparent)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">--bg-secondary</span><span class="punc">:</span> <span class="val">rgba(131, 131, 145, 0.14)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--bg-hover</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.08)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--bg-active</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.15)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">--border-glass</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.2)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">--accent-color</span><span class="punc">:</span> <span class="val">#7c8aef</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="comment">/* 暗色泛光分量：亮线与白雾都低于浅色 */</span><br>
+&nbsp;&nbsp;<span class="prop">--border-surface</span><span class="punc">:</span> <span class="val">rgb(131 131 145 / 0.22)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="comment">/* 深色玻璃泛光：低于浅色但保持可感知 */</span><br>
 &nbsp;&nbsp;<span class="prop">--edge-glow-c1</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.12)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">--edge-glow-c2</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.05)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">--edge-glow-c3</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.06)</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">--edge-glow-c4</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.08)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--text-primary</span><span class="punc">:</span> <span class="val">#f0f0f8</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--text-secondary</span><span class="punc">:</span> <span class="val">#b8b8c8</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--text-muted</span><span class="punc">:</span> <span class="val">#888898</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--divider-color</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.1)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--accent-color</span><span class="punc">:</span> <span class="val">#7c8aef</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="comment">/* 危险色系深色变体 */</span><br>
+&nbsp;&nbsp;<span class="prop">--danger-fg</span><span class="punc">:</span> <span class="val">#ff6b6b</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--danger-strong</span><span class="punc">:</span> <span class="val">#ff8080</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--danger-strong-hover</span><span class="punc">:</span> <span class="val">#ff6b6b</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--slider-track</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.16)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--surface-menu</span><span class="punc">:</span> <span class="val">color-mix(in srgb, var(--surface-dark-base) 40%, transparent)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">--border-popover-color</span><span class="punc">:</span> <span class="val">rgba(255, 255, 255, 0.12)</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="comment">/* 壁纸渐变、光斑透明度与文字阴影等变量在同一块内一并切换，此处从略 */</span><br>
 <span class="punc">}</span>
             </div>
         </div>
@@ -574,6 +575,7 @@
         <div class="subsection">
             <h3 class="subsection-title">通用操作按钮 action-btn <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">Frostart 设置面板中使用的通用操作按钮，标准样式为 13.5px 字号配 16px 图标。以下为它的标准样式和三种变体</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <button class="demo-action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>检查更新</button>
                 <button class="demo-action-btn has-update"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>立即更新</button>
@@ -624,6 +626,7 @@
         <div class="subsection">
             <h3 class="subsection-title">选项按钮 option-btn <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">用于设置项多选一，点击切换选中态，选中时背景加深</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent" data-demo-group style="gap:10px;">
                 <button class="demo-option-btn active">紧凑</button>
                 <button class="demo-option-btn">标准</button>
@@ -655,6 +658,7 @@
         <div class="subsection">
             <h3 class="subsection-title">资源包下载卡 pack-download-card <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">Frostart 安装包的下载入口卡片，图标 + 信息 + 下载按钮 （最费肝的一集x）</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <div class="demo-pack-download-card">
                     <div class="demo-pack-icon-badge" aria-hidden="true">
@@ -737,6 +741,7 @@
         <div class="subsection">
             <h3 class="subsection-title">开关 pw-switch <span class="src-tag both">PW · FS</span></h3>
             <p class="subsection-desc">PhasWer 和 Frostart 通用的开关</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage left" style="gap:20px;">
                 <div class="pw-switch-row">
                     <span>通知提醒</span>
@@ -786,6 +791,7 @@
         <div class="subsection">
             <h3 class="subsection-title">滑块 pw-slider <span class="src-tag both">PW · FS</span></h3>
             <p class="subsection-desc">自定义的滑块控件，用来替代原生 input range</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage left" style="gap:16px;">
                 <div class="pw-slider-row" style="min-width:300px;">
                     <span>音量</span>
@@ -823,6 +829,7 @@
         <div class="subsection">
             <h3 class="subsection-title">滑块数值可编辑 slider-value <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">Frostart 滑块右侧的数值默认只读，点一下变成可输入，回车或失焦时按 min/max 夹取值再写回滑块。编辑态描一圈主题色光晕</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent left" style="gap:16px;">
                 <div class="pw-slider-row" style="min-width:300px;">
                     <span>透明度</span>
@@ -889,6 +896,7 @@
         <div class="subsection">
             <h3 class="subsection-title">强调色选择器 accent-picker <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">自定义的颜色选择器，Frostart 中用于快速切换全站的主题色</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <div class="demo-accent-picker">
                     <button class="demo-accent-swatch active" style="background:#5b6ee1" title="靛蓝"></button>
@@ -924,6 +932,7 @@
         <div class="subsection">
             <h3 class="subsection-title">字体预设 font-preset <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">在 Frostart 中使用的字体和样式选择器</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent col" style="align-items:flex-start; gap:20px;">
                 <div class="demo-fs-presets">
                     <button class="demo-fs-preset active">思源黑体</button>
@@ -959,6 +968,7 @@
         <div class="subsection">
             <h3 class="subsection-title">配色预设格 gradient-preset <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">Frostart 壁纸配色的预设格。边框和对勾的颜色都取预设自身主题色（--preset-edge），未选中时边框则保持 40% 透明</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <div class="demo-gradient-presets">
                     <div class="demo-gradient-presets-row">
@@ -1046,6 +1056,7 @@
             <h3 class="subsection-title">文本输入 text-input <span class="src-tag fs">FS</span> <span class="src-tag pw">PW</span></h3>
             <p class="subsection-desc">全站各种输入框的集合，从 Frostart 的设置搜索到主站的密码输入、批量重命名、EXIF 编辑等等</p>
             <!-- 类型1：设置搜索框（Frostart：容器+内层透明输入+前导图标） -->
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent left">
                 <div class="demo-form-group">
                     <label>设置搜索 settings-search <span class="src-tag fs">FS</span></label>
@@ -1141,6 +1152,7 @@
             </div>
 
             <!-- 类型5：小输入框（Frostart：16px自包含） -->
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent left">
                 <div class="demo-form-group">
                     <label>小输入框 text-input <span class="src-tag fs">FS</span></label>
@@ -1166,6 +1178,7 @@
         <div class="subsection">
             <h3 class="subsection-title">下拉选择 select <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">用于替代原生 select 的自定义下拉的自定义毛玻璃Select。整体外观和Action-btn类似，展开时箭头翻转并描主题色光圈；主菜单挂在 body 下，同时使用 fixed 进行定位</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent left">
                 <div class="demo-select" data-demo-select data-options="跟随系统,浅色,深色" data-value="0">
                     <button type="button" class="demo-select-trigger"><span class="demo-select-value">跟随系统</span><span class="demo-select-arrow"></span></button>
@@ -1215,6 +1228,7 @@
         <div class="subsection">
             <h3 class="subsection-title">标签页 tab-nav <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">Frostart 设置页的横向标签切换，选中项会填充 accent-color</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <div class="demo-tab-nav">
                     <button class="demo-tab-btn active">通用</button>
@@ -1232,15 +1246,14 @@
 <span class="comment">/* CSS 实现 */</span><br>
 <span class="sel">.tab-nav</span> <span class="punc">{</span> <span class="prop">display</span><span class="punc">:</span> <span class="val">flex</span><span class="punc">;</span> <span class="prop">gap</span><span class="punc">:</span> <span class="val">4px</span><span class="punc">;</span> <span class="prop">padding</span><span class="punc">:</span> <span class="val">4px</span><span class="punc">;</span> <span class="punc">}</span><br>
 <span class="sel">.tab-btn</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">10px 18px</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">padding</span><span class="punc">:</span> <span class="val">10px 16px</span><span class="punc">;</span><br>
 &nbsp;&nbsp;<span class="prop">border-radius</span><span class="punc">:</span> <span class="val">var(--radius-pill)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">all 0.15s ease</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="prop">transition</span><span class="punc">:</span> <span class="val">color var(--time-fast) var(--easing-standard), background-color var(--time-fast) var(--easing-standard), box-shadow var(--time-fast) var(--easing-standard), transform var(--time-fast) var(--easing-standard)</span><span class="punc">;</span><br>
 <span class="punc">}</span><br>
-<span class="sel">.tab-btn:hover</span> <span class="punc">{</span> <span class="prop">background</span><span class="punc">:</span> <span class="val">var(--bg-hover)</span><span class="punc">;</span> <span class="punc">}</span><br>
-<span class="sel">.tab-btn.active</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">background</span><span class="punc">:</span> <span class="val">var(--accent-color)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">color</span><span class="punc">:</span> <span class="val">#fff</span><span class="punc">;</span><br>
-<span class="punc">}</span>
+<span class="sel">.tab-btn:hover</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-primary)</span><span class="punc">;</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--bg-hover)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="sel">.tab-btn:active</span> <span class="punc">{</span> <span class="prop">transform</span><span class="punc">:</span> <span class="val">scale(0.85)</span><span class="punc">;</span> <span class="punc">}</span><br>
+<span class="comment">/* 选中态：accent 药丸 + 白字，泛光与字体预设选中态一致 */</span><br>
+<span class="sel">.tab-btn.active</span> <span class="punc">{</span> <span class="prop">color</span><span class="punc">:</span> <span class="val">var(--text-on-accent)</span><span class="punc">;</span> <span class="prop">background-color</span><span class="punc">:</span> <span class="val">var(--accent-color)</span><span class="punc">;</span> <span class="prop">box-shadow</span><span class="punc">:</span> <span class="val">var(--glass-edge-glow)</span><span class="punc">;</span> <span class="punc">}</span>
             </div>
         </div>
     </div>
@@ -1255,6 +1268,7 @@
         <div class="subsection">
             <h3 class="subsection-title">通知 toast <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">点击按钮触发一条通知，2.5 秒后自动消失</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent col">
                 <div style="display:flex;gap:12px;">
                     <button class="demo-confirm-btn" id="toastDemoBtn">成功通知</button>
@@ -1287,6 +1301,7 @@
         <div class="subsection">
             <h3 class="subsection-title">进度条 storage-bar <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">进度条进入视口后会从 0 动画填充到目标值，也可以点击按钮手动重播</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent col" style="gap:20px;">
                 <div style="display:flex;align-items:center;gap:12px;">
                     <div class="demo-storage-bar"><div class="demo-storage-fill" data-width="35%"></div></div>
@@ -1326,6 +1341,7 @@
         <div class="subsection">
             <h3 class="subsection-title">更新提示与加载 <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">左边的红点用来提示有新内容，右边是加载状态</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent" style="gap:40px;">
                 <div style="display:flex;align-items:center;gap:10px;">
                     <span class="demo-pulse-dot"></span>
@@ -1375,6 +1391,7 @@
         <div class="subsection">
             <h3 class="subsection-title">模态框 modal <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">点击按钮弹出一个模态框，遮罩淡入，卡片本身会有一个缩放回弹的动画</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent">
                 <button class="demo-confirm-btn" id="modalDemoBtn">打开模态框</button>
             </div>
@@ -1405,6 +1422,7 @@
         <div class="subsection">
             <h3 class="subsection-title">右键菜单 context-menu <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">在下面区域里右键试试，菜单会从小到大弹出来，用的是毛玻璃效果（其实这也属于自定义控件，但鉴于新增了功能还是放到浮层里）</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent" id="ctxDemoArea" style="min-height:120px;align-items:center;justify-content:center;border:2px dashed rgba(0,0,0,0.12);cursor:context-menu;">
                 <span style="color:var(--text-secondary);font-size:14px;user-select:none;">在此区域右键试试</span>
             </div>
@@ -1436,6 +1454,7 @@
         <div class="subsection">
             <h3 class="subsection-title">搜索结果浮层 settings-search-results <span class="src-tag fs">FS</span></h3>
             <p class="subsection-desc">Frostart 设置的搜索框的结果浮层。为了保证和输入框圆角一致，胶囊轮廓半径取搜索框高度的一半；与Select 一样挂在 body 下并且用 fixed 定位。点击结果会关闭浮层并让对应条目闪一下主题色，在右上角弹出定位标签。你可以试试在框里输入下面三个关键字中的一个</p>
+            <div class="stage-dark-row"><span>深色模式</span><label class="pw-switch"><input type="checkbox" onchange="stageToneChanged(this)"><span class="pw-switch-track"></span></label></div>
             <div class="demo-stage fs-accent col" style="align-items:stretch; gap:14px;">
                 <div class="demo-settings-search" style="max-width:320px;">
                     <svg class="demo-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -1515,19 +1534,6 @@
                     <tr><td><code>--content-max-width</code></td><td>1300px</td></tr>
                 </tbody>
             </table>
-        </div>
-
-        <div class="subsection">
-            <h3 class="subsection-title">图标描边 .icon <span class="src-tag fs">FS</span></h3>
-            <p class="subsection-desc">Frostart 的线性图标统一用一个 --icon-stroke 令牌控制描边粗细（默认 2）。描边属性写在宿主 svg 上，能继承进 use 影子树，改这一处全站图标粗细随之变化</p>
-            <div class="code-block"><span class="copy-btn">复制</span>
-<span class="sel">:root</span> <span class="punc">{</span> <span class="prop">--icon-stroke</span><span class="punc">:</span> <span class="val">2</span><span class="punc">;</span> <span class="punc">}</span><br>
-<span class="comment">/* 描边属性设在宿主 svg 上，可继承进 use 影子树 */</span><br>
-<span class="sel">.icon</span> <span class="punc">{</span><br>
-&nbsp;&nbsp;<span class="prop">fill</span><span class="punc">:</span> <span class="val">none</span><span class="punc">;</span> <span class="prop">stroke</span><span class="punc">:</span> <span class="val">currentColor</span><span class="punc">;</span> <span class="prop">stroke-width</span><span class="punc">:</span> <span class="val">var(--icon-stroke)</span><span class="punc">;</span><br>
-&nbsp;&nbsp;<span class="prop">stroke-linecap</span><span class="punc">:</span> <span class="val">round</span><span class="punc">;</span> <span class="prop">stroke-linejoin</span><span class="punc">:</span> <span class="val">round</span><span class="punc">;</span> <span class="prop">flex-shrink</span><span class="punc">:</span> <span class="val">0</span><span class="punc">;</span><br>
-<span class="punc">}</span>
-            </div>
         </div>
     </div>
 
