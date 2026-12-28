@@ -17,6 +17,13 @@ function doEncrypt() {
     var pwd = document.getElementById('encryptPassword').value;
     var confirm = document.getElementById('confirmPassword').value;
 
+    // Excel 复制出来的是制表符分隔（TSV），表头行有 Tab 就统一换成逗号
+    var firstLineEnd = csv.indexOf('\n');
+    var firstLine = firstLineEnd === -1 ? csv : csv.substring(0, firstLineEnd);
+    if (firstLine.indexOf('\t') !== -1) {
+        csv = csv.replace(/\t/g, ',');
+    }
+
     if (!csv) { setStatus('CSV 数据呢 (╯°□°)╯', 'error'); return; }
     if (!pwd) { setStatus('密码呢，没密码加密不了 (╯°□°)╯', 'error'); return; }
     if (pwd !== confirm) { setStatus('两次密码不一样 (ﾟДﾟ*)', 'error'); return; }
@@ -103,14 +110,24 @@ function downloadOutput() {
     function readFile(file) {
         var reader = new FileReader();
         reader.onload = function(e) {
-            csvInput.value = e.target.result;
+            var text = decodeText(e.target.result);
+            csvInput.value = text;
             dropZone.classList.add('success');
-            dropText.textContent = '读完了：' + file.name + '（' + e.target.result.split('\n').length + ' 行）';
+            dropText.textContent = '读完了：' + file.name + '（' + text.split('\n').length + ' 行）';
             setStatus('读取完毕：' + file.name, 'success');
         };
         reader.onerror = function() {
             setStatus('文件读取失败 (；´д｀)', 'error');
         };
-        reader.readAsText(file);
+        // 读原始字节自己解码，WPS/Excel 导出的 ANSI (GBK) CSV 也能读
+        reader.readAsArrayBuffer(file);
+    }
+
+    function decodeText(buffer) {
+        try {
+            return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+        } catch (err) {
+            return new TextDecoder('gbk').decode(buffer);
+        }
     }
 })();
