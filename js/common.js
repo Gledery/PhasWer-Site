@@ -187,77 +187,67 @@
   (function() {
   var defaultFace = '(・ω・)';
 
-  var facesEarly = [
-    '(・ω・)', '(≧▽≦)', '(ノ´▽`)ノ♪', '(￣▽￣)~*',
-    '(・∀・)', '(ﾟ∀ﾟ)', '(*´▽`*)', '(*´∇`*)',
-    '(≧∇≦)b', '(・ω・)ノ', '(o´ω`o)ﾉ', '(。・▽・。)'
+  // 表情与台词成对出现：脸跟着话走，避免出现开心脸配生气台词的错位
+  var linesEarly = [
+    { face: '(・ω・)', text: '你在看我吗？' },
+    { face: '(ﾟ∀ﾟ)', text: '你发现我了！' },
+    { face: '(￣▽￣)~*', text: '你点到我了，恭喜' },
+    { face: '(´-ω-`)', text: '我在这待好久了...' },
+    { face: '(￣▽￣)~*', text: '据说认真看网页的人才会发现我' },
+    { face: '(o´ω`o)ﾉ', text: '今天也要加油啊awa' },
+    { face: '(・∀・)', text: '要不要去喝杯水' },
+    { face: '(ノ´▽`)ノ♪', text: '快去三连吧' },
+    { face: '(。・▽・。)', text: '你能陪我一下吗' },
+    { face: '(・ω・)', text: '今天天气怎么样' },
+    { face: '(￣ω￣)', text: '你是不是在摸鱼' },
+    { face: '(・ω・)', text: '我偷偷观察你很久了' },
+    { face: '(ﾟ∀ﾟ)', text: '你是怎么发现我的' },
+    { face: '(´・ω・`)', text: '我好像被你点醒了' },
+    { face: '(￣▽￣)~*', text: '嘿嘿，被你抓到了~' },
+    { face: '(*/ω\\*)', text: '(*/ω\\*) 别...别一直盯着我看啦...' },
+    { face: '(≧∇≦)b', text: '你好呀~今天过得怎么样？' },
+    { face: '(≧▽≦)', text: '你每点我一下，我就开心一点' },
+    { face: '(*´▽`*)', text: '偷偷告诉你，其实我很期待你来的' },
+    { face: '(・∀・)', text: '鸢说让我好好看着这个网站...' },
+    { face: '(｀・ω・´)', text: '我在努力当一只合格的Kaomoji！' },
+    { face: '(・ω・)', text: '你的鼠标好好玩，我能碰一下吗' }
   ];
-  var facesMid = [
-    '(。・ω・。)', '(´・ω・`)', '(｀・ω・´)', '(〃￣︶￣)人(￣︶￣〃)',
-    '(─▽─)', '(´-ω-`)', '(￣ω￣)'
+  var linesMid = [
+    { face: '(Ｔ▽Ｔ)', text: '别点了别点了...' },
+    { face: '(・_・)', text: '我只是一个无辜的颜文字' },
+    { face: '(ﾟ∀ﾟ)', text: '其实我才是鸢（bushi' },
+    { face: '(￣ω￣)', text: '你是不是闲得慌' },
+    { face: '(￣ω￣)', text: '你的鼠标还好吗' },
+    { face: '(つд⊂)', text: '我要被你点坏了' },
+    { face: '(´;ω;`)', text: '(´;ω;`) 头好晕...你点太快了' },
+    { face: '(｀・ω・´)', text: '我也有脾气的！' }
   ];
-  var facesLate = [
-    '(Ｔ▽Ｔ)', '(つд⊂)', '(。_。)', '(・_・)',
-    '(　´_ゝ`)', '( ˘ω˘ )', '(－ω－)'
-  ];
-
-  var messagesEarly = [
-    '你在看我吗？',
-    '你发现我了！',
-    '你点到我了，恭喜',
-    '我在这待好久了...',
-    '据说认真看网页的人才会发现我',
-    '今天也要加油啊awa',
-    '要不要去喝杯水',
-    '快去三连吧',
-    '你能陪我一下吗',
-    '今天天气怎么样',
-    '你是不是在摸鱼',
-    '我偷偷观察你很久了',
-    '你是怎么发现我的',
-    '我好像被你点醒了',
-    '嘿嘿，被你抓到了~',
-    '(*/ω\\*) 别...别一直盯着我看啦...',
-    '你好呀~今天过得怎么样？',
-    '你每点我一下，我就开心一点',
-    '偷偷告诉你，其实我很期待你来的',
-    '鸢说让我好好看着这个网站...',
-    '我在努力当一只合格的Kaomoji！',
-    '你的鼠标好好玩，我能碰一下吗',
-  ];
-  var messagesMid = [
-    '别点了别点了...',
-    '我只是一个无辜的颜文字',
-    '其实我才是鸢（bushi',
-    '你是不是闲得慌',
-    '你的鼠标还好吗',
-    '我要被你点坏了',
-    '(´;ω;`) 头好晕...你点太快了',
-    '我也有脾气的！'
-  ];
-  var messagesLate = [
-    '再点一下试试',
-    '嗯...没有了，真的没有了',
-    '已经没有更多彩蛋了啊喂...？',
-    '好吧，你赢了',
-    '...（沉默）',
-    '我已经...什么都不想说了 (´;ω;`)',
+  var linesLate = [
+    { face: '(￣ω￣)', text: '再点一下试试' },
+    { face: '(。_。)', text: '嗯...没有了，真的没有了' },
+    { face: '(´・ω・`)', text: '已经没有更多彩蛋了啊喂...？' },
+    { face: '(・_・)', text: '好吧，你赢了' },
+    { face: '(－ω－)', text: '...（沉默）' },
+    { face: '(´;ω;`)', text: '我已经...什么都不想说了 (´;ω;`)' }
   ];
 
-  var idleMessages = [
-    '......zzZ', '好无聊啊......', '有人在吗？',
-    '（打了个哈欠）', '溜了溜了', '（发呆中）',
-    '要不要聊聊天', '（看风景）', '芜湖~♪',
-    '（开始数天花板上的格子）',
-    '有没有人呀...',
-    '趁没人注意偷偷蹦一下',
-    '（暗中观察）',
-    '嘿嘿嘿...没人在看吧？',
-    '（开始原地转圈圈）',
-    '无聊到想翻个跟头',
-    '（试图逃跑）',
-    '我要偷偷溜去隔壁网页看看',
-    '（假装自己是一朵蘑菇）',
+  var linesIdle = [
+    { face: '(－ω－)', text: '......zzZ' },
+    { face: '(´・ω・`)', text: '好无聊啊......' },
+    { face: '(・_・)', text: '有人在吗？' },
+    { face: '(￣ω￣)', text: '（打了个哈欠）' },
+    { face: '(。_。)', text: '（发呆中）' },
+    { face: '(´・ω・`)', text: '要不要聊聊天' },
+    { face: '(￣ω￣)', text: '（看风景）' },
+    { face: '(≧▽≦)', text: '芜湖~♪' },
+    { face: '(－ω－)', text: '（开始数天花板上的格子）' },
+    { face: '(・_・)', text: '有没有人呀...' },
+    { face: '(・ω・)', text: '（暗中观察）' },
+    { face: '(￣▽￣)', text: '嘿嘿嘿...没人在看吧？' },
+    { face: '(´-ω-`)', text: '无聊到想翻个跟头' },
+    { face: '(。_。)', text: '（假装自己是一朵蘑菇）' },
+    { face: '(－ω－)', text: '时间过得好慢......' },
+    { face: '(´-ω-`)', text: '（数羊中）' }
   ];
   var idleFaces = [
     '(－ω－) zzZ', '(´-ω-`)', '(。_。)', '(￣ω￣)',
@@ -358,10 +348,13 @@
     }
   ];
 
-  var wakeFace = '(ﾟ∀ﾟ)';
-  var wakeMessages = [
-    '来啦来啦！', '啊！你回来了！', '嗯？什么事？',
-    '我醒了！', '嗷！别吓我...', '你终于来了！'
+  var linesWake = [
+    { face: '(≧▽≦)', text: '来啦来啦！' },
+    { face: '(ﾟ∀ﾟ)', text: '啊！你回来了！' },
+    { face: '(・ω・)', text: '嗯？什么事？' },
+    { face: '(ﾟ∀ﾟ)', text: '我醒了！' },
+    { face: '(Ｔ▽Ｔ)', text: '嗷！别吓我...' },
+    { face: '(*´▽`*)', text: '你终于来了！' }
   ];
 
   var pageWelcome = {
@@ -420,8 +413,7 @@
   var bubbleEl = el.querySelector('.bubble');
 
   var clickCount = 0;
-  var lastFace = '';
-  var lastMessage = '';
+  var recentMsgs = [];
   var bubbleTimer = null;
   var idleResetTimer = null;
   var idleActionTimer = null;
@@ -443,10 +435,17 @@
     return choice;
   }
 
-  function getStagePool(arrEarly, arrMid, arrLate, stage) {
-    if (stage >= 2) return arrLate;
-    if (stage >= 1) return arrMid;
-    return arrEarly;
+  // 成对取出表情与台词，并记住最近说过的两条，避免短期内重样
+  function pickLine(pool) {
+    var idx = 0;
+    var attempts = 0;
+    do {
+      idx = Math.floor(Math.random() * pool.length);
+      attempts++;
+    } while (recentMsgs.indexOf(pool[idx].text) !== -1 && attempts < 10);
+    recentMsgs.push(pool[idx].text);
+    if (recentMsgs.length > 2) recentMsgs.shift();
+    return pool[idx];
   }
 
   function showBubble(text, duration) {
@@ -530,19 +529,18 @@
   }
 
   function doIdleAction() {
+    var line;
     if (isIdle) {
       var r = Math.random();
       if (r < 0.35) {
-        lastFace = pickUnique(idleFaces, lastFace);
-        faceEl.textContent = lastFace;
-        lastMessage = pickUnique(idleMessages, lastMessage);
-        showBubble(lastMessage, 3000);
+        line = pickLine(linesIdle);
+        faceEl.textContent = line.face;
+        showBubble(line.text, 3000);
       } else if (r < 0.5) {
         stopIdleWiggle();
         naughtyActions[Math.floor(Math.random() * naughtyActions.length)]();
       } else {
-        lastFace = pickUnique(idleFaces, lastFace);
-        faceEl.textContent = lastFace;
+        faceEl.textContent = pickUnique(idleFaces, faceEl.textContent);
       }
       scheduleIdleAction(8000 + Math.random() * 10000);
       return;
@@ -552,10 +550,9 @@
     wasIdle = true;
     stopIdleWiggle();
 
-    lastFace = pickUnique(idleFaces, lastFace);
-    faceEl.textContent = lastFace;
-    lastMessage = pickUnique(idleMessages, lastMessage);
-    showBubble(lastMessage, 3500);
+    line = pickLine(linesIdle);
+    faceEl.textContent = line.face;
+    showBubble(line.text, 3500);
     startIdleWiggle();
 
     scheduleIdleAction(6000 + Math.random() * 8000);
@@ -592,12 +589,10 @@
       isIdle = false;
       wasIdle = false;
       clickCount++;
-      faceEl.textContent = wakeFace;
-      var wakeMsg = pickUnique(wakeMessages, lastMessage);
+      var wakeLine = pickLine(linesWake);
+      faceEl.textContent = wakeLine.face;
       pop();
-      showBubble(wakeMsg);
-      lastMessage = wakeMsg;
-      lastFace = wakeFace;
+      showBubble(wakeLine.text);
       scheduleIdleReset();
       return;
     }
@@ -606,16 +601,10 @@
     clickCount++;
 
     var stage = clickCount < 10 ? 0 : (clickCount < 24 ? 1 : 2);
-    var facePool = getStagePool(facesEarly, facesMid, facesLate, stage);
-    var msgPool = getStagePool(messagesEarly, messagesMid, messagesLate, stage);
-
-    lastFace = pickUnique(facePool, lastFace);
-    faceEl.textContent = lastFace;
-
-    lastMessage = pickUnique(msgPool, lastMessage);
-
+    var line = pickLine(stage === 0 ? linesEarly : (stage === 1 ? linesMid : linesLate));
+    faceEl.textContent = line.face;
     pop();
-    showBubble(lastMessage);
+    showBubble(line.text);
     scheduleIdleReset();
   });
 
